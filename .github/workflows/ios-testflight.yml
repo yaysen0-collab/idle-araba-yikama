@@ -145,9 +145,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ~/godot-dl && cd ~/godot-dl
-          curl -fsSL -o "$GODOT_ZIP" "$GODOT_BASE_URL/$GODOT_ZIP"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o "$GODOT_ZIP" "$GODOT_BASE_URL/$GODOT_ZIP"
           echo "$GODOT_ZIP_SHA512  $GODOT_ZIP" | shasum -a 512 -c -
-          curl -fsSL -o "$GODOT_TPZ" "$GODOT_BASE_URL/$GODOT_TPZ"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o "$GODOT_TPZ" "$GODOT_BASE_URL/$GODOT_TPZ"
           echo "$GODOT_TPZ_SHA512  $GODOT_TPZ" | shasum -a 512 -c -
           unzip -q "$GODOT_ZIP"
           # only the iOS template is needed

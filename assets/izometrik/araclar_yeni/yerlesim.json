@@ -1,0 +1,176 @@
+{
+  "sahne_cozunurlugu": [
+    1080,
+    1920
+  ],
+  "kamera": "onaylı karenin çapraz 2D açısı (yerlesim.json projeksiyonu ile aynı: K = 70, KZ = 82,6, orijin 700,600)",
+  "cerceve": [
+    560,
+    420
+  ],
+  "cerceve_ici_zemin_noktasi": [
+    260,
+    290
+  ],
+  "not": "Her modelin bütün katmanları aynı 560x420 çerçevede ve aynı hizada. Sprite: centered = false, position = arabanın zemin merkezi - cerceve_ici_zemin_noktasi. Mevcut hatchback’in katmanları 480x340 çerçevede (zemin noktası 240,215): work/onayli-kare/godot-katmanlar/araclar. Sıra: gölge, temiz, kir; köpük üstte; su bandı yikama_maskesi ile kırpılır. Kirin alpha’sı burundan arkaya silinir (burun_* → arka_*).",
+  "sigma": {
+    "kurulama_kemeri": "kiriş altı 2,45 m; iç genişlik 2,55 m",
+    "servis_araci": "yükseklik 2,15 m (tepe lambası), genişlik 1,8 m"
+  },
+  "modeller": {
+    "sehir_otomobili": {
+      "yonler": {
+        "sag_asagi": {
+          "yon": "sağ-aşağı (+x): kuyruk, kurulama, çıkış",
+          "burun_zemin": [
+            359.4,
+            339.7
+          ],
+          "arka_zemin": [
+            160.6,
+            240.3
+          ],
+          "burun_yan_orta": [
+            359.4,
+            288.2
+          ],
+          "arka_yan_orta": [
+            160.6,
+            188.8
+          ],
+          "dosyalar": {
+            "temiz_mercan": "sehir_otomobili/sehir_otomobili_temiz_mercan_sag_asagi.png",
+            "temiz_mavi": "sehir_otomobili/sehir_otomobili_temiz_mavi_sag_asagi.png",
+            "temiz_turuncu": "sehir_otomobili/sehir_otomobili_temiz_turuncu_sag_asagi.png",
+            "temiz_yesil": "sehir_otomobili/sehir_otomobili_temiz_yesil_sag_asagi.png",
+            "temiz_mor": "sehir_otomobili/sehir_otomobili_temiz_mor_sag_asagi.png",
+            "kir": "sehir_otomobili/sehir_otomobili_kir_sag_asagi.png",
+            "golge": "sehir_otomobili/sehir_otomobili_golge_sag_asagi.png",
+            "yikama_maskesi": "sehir_otomobili/sehir_otomobili_yikama_maskesi_sag_asagi.png"
+          },
+          "kontrol": {
+            "kir_maske_disinda_px": 505,
+            "kir_px": 45433,
+            "temiz_px": 47009,
+            "temiz_maske_disinda_px": 1934,
+            "maske_px": 45080
+          }
+        },
+        "sol_asagi": {
+          "yon": "sol-aşağı (+y): yıkama alanları",
+          "burun_zemin": [
+            160.6,
+            339.7
+          ],
+          "arka_zemin": [
+            359.4,
+            240.3
+          ],
+          "burun_yan_orta": [
+            160.6,
+            288.2
+          ],
+          "arka_yan_orta": [
+            359.4,
+            188.8
+          ],
+          "dosyalar": {
+            "temiz_mercan": "sehir_otomobili/sehir_otomobili_temiz_mercan_sol_asagi.png",
+            "temiz_mavi": "sehir_otomobili/sehir_otomobili_temiz_mavi_sol_asagi.png",
+            "temiz_turuncu": "sehir_otomobili/sehir_otomobili_temiz_turuncu_sol_asagi.png",
+            "temiz_yesil": "sehir_otomobili/sehir_otomobili_temiz_yesil_sol_asagi.png",
+            "temiz_mor": "sehir_otomobili/sehir_otomobili_temiz_mor_sol_asagi.png",
+            "kir": "sehir_otomobili/sehir_otomobili_kir_sol_asagi.png",
+            "golge": "sehir_otomobili/sehir_otomobili_golge_sol_asagi.png",
+            "yikama_maskesi": "sehir_otomobili/sehir_otomobili_yikama_maskesi_sol_asagi.png"
+          },
+          "kontrol": {
+            "kir_maske_disinda_px": 502,
+            "kir_px": 45432,
+            "temiz_px": 47011,
+            "temiz_maske_disinda_px": 1934,
+            "maske_px": 45082
+          }
+        }
+      },
+      "uzunluk_m": 2.84,
+      "genislik_m": 1.68,
+      "yukseklik_m": 1.56
+    },
+    "servis_araci": {
+      "yonler": {
+        "sag_asagi": {
+          "yon": "sağ-aşağı (+x): kuyruk, kurulama, çıkış",
+          "burun_zemin": [
+            388.1,
+            354
+          ],
+          "arka_zemin": [
+            131.9,
+            226
+          ],
+          "burun_yan_orta": [
+            388.1,
+            283
+          ],
+          "arka_yan_orta": [
+            131.9,
+            154.9
+          ],
+          "dosyalar": {
+            "temiz_krem": "servis_araci/servis_araci_temiz_krem_sag_asagi.png",
+            "temiz_mavi": "servis_araci/servis_araci_temiz_mavi_sag_asagi.png",
+            "temiz_yesil": "servis_araci/servis_araci_temiz_yesil_sag_asagi.png",
+            "kir": "servis_araci/servis_araci_kir_sag_asagi.png",
+            "golge": "servis_araci/servis_araci_golge_sag_asagi.png",
+            "yikama_maskesi": "servis_araci/servis_araci_yikama_maskesi_sag_asagi.png"
+          },
+          "kontrol": {
+            "kir_maske_disinda_px": 392,
+            "kir_px": 81023,
+            "temiz_px": 83305,
+            "temiz_maske_disinda_px": 2505,
+            "maske_px": 80795
+          }
+        },
+        "sol_asagi": {
+          "yon": "sol-aşağı (+y): yıkama alanları",
+          "burun_zemin": [
+            131.9,
+            354
+          ],
+          "arka_zemin": [
+            388.1,
+            226
+          ],
+          "burun_yan_orta": [
+            131.9,
+            283
+          ],
+          "arka_yan_orta": [
+            388.1,
+            154.9
+          ],
+          "dosyalar": {
+            "temiz_krem": "servis_araci/servis_araci_temiz_krem_sol_asagi.png",
+            "temiz_mavi": "servis_araci/servis_araci_temiz_mavi_sol_asagi.png",
+            "temiz_yesil": "servis_araci/servis_araci_temiz_yesil_sol_asagi.png",
+            "kir": "servis_araci/servis_araci_kir_sol_asagi.png",
+            "golge": "servis_araci/servis_araci_golge_sol_asagi.png",
+            "yikama_maskesi": "servis_araci/servis_araci_yikama_maskesi_sol_asagi.png"
+          },
+          "kontrol": {
+            "kir_maske_disinda_px": 386,
+            "kir_px": 81028,
+            "temiz_px": 83314,
+            "temiz_maske_disinda_px": 2501,
+            "maske_px": 80802
+          }
+        }
+      },
+      "uzunluk_m": 3.66,
+      "genislik_m": 1.8,
+      "yukseklik_m": 2.15
+    }
+  }
+}

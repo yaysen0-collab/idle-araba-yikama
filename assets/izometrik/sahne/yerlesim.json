@@ -1,0 +1,1952 @@
+{
+  "kaynak": {
+    "onayli_kare": "work/onayli-kare/onayli_kare_arayuzlu_onizleme.png",
+    "cizim": "izometrik.js + iso_katmanlar_v1.js / iso_onizleme_v1.js + arayuz_katmani.js (oturum klasörü)",
+    "not": "Bütün parçalar onaylı kareyi üreten aynı çizimden tek tek dışa aktarıldı; hiçbiri yeniden çizilmedi."
+  },
+  "sahne_cozunurlugu": [
+    1080,
+    1920
+  ],
+  "birim": "px (1080x1920); dünya birimi metre",
+  "projeksiyon": {
+    "tur": "sabit çapraz 2D (2:1 izometrik)",
+    "K": 70,
+    "KZ": 82.6,
+    "orijin": [
+      700,
+      600
+    ],
+    "formul": "ekran_x = OX + (x - y) * K ; ekran_y = OY + (x + y) * K / 2 - z * KZ",
+    "eksenler": "+x sağ-aşağı, +y sol-aşağı, +z yukarı"
+  },
+  "cizim_sirasi": "Önce \"zemin\" katmanları sabit sırayla; sonra ayakta duran her şey (araba katmanları, çalışanlar, aletler, kemer/ray parçaları, ağaçlar...) sira_y değerine göre küçükten büyüğe (Godot: y_sort_enabled, Sprite2D.position = konum, centered = false, y-sort noktası = sira_y); en üstte arayüz. \"sahne\" listesi onaylı kareyi bu sırayla birebir kurar.",
+  "sahne": [
+    {
+      "dosya": "cevre/arka_plan.png",
+      "konum": [
+        0,
+        0
+      ],
+      "sira_y": null,
+      "not": "z 0"
+    },
+    {
+      "dosya": "istasyon/alan1_zemin.png",
+      "konum": [
+        183,
+        788
+      ],
+      "sira_y": null,
+      "not": "zemin"
+    },
+    {
+      "dosya": "istasyon/kurutma_zemini.png",
+      "konum": [
+        540,
+        1331
+      ],
+      "sira_y": null,
+      "not": "zemin"
+    },
+    {
+      "dosya": "istasyon/alan1_su_birikintisi.png",
+      "konum": [
+        235,
+        1018
+      ],
+      "sira_y": null,
+      "not": "zemin"
+    },
+    {
+      "dosya": "istasyon/alan2_kilitli_zemin.png",
+      "konum": [
+        530,
+        962
+      ],
+      "sira_y": null,
+      "not": "zemin"
+    },
+    {
+      "dosya": "araclar/araba_golge_sag_asagi.png",
+      "konum": [
+        -275,
+        101.5
+      ],
+      "sira_y": 316.5,
+      "not": "bekleme 3 · gölge"
+    },
+    {
+      "dosya": "araclar/araba_temiz_mor_sag_asagi.png",
+      "konum": [
+        -275,
+        101.5
+      ],
+      "sira_y": 316.5,
+      "not": "bekleme 3 · temiz"
+    },
+    {
+      "dosya": "araclar/araba_kir_sag_asagi.png",
+      "konum": [
+        -275,
+        101.5
+      ],
+      "sira_y": 316.5,
+      "not": "bekleme 3 · kir"
+    },
+    {
+      "dosya": "araclar/araba_golge_sag_asagi.png",
+      "konum": [
+        1.5,
+        239.8
+      ],
+      "sira_y": 454.75,
+      "not": "bekleme 2 · gölge"
+    },
+    {
+      "dosya": "araclar/araba_temiz_yesil_sag_asagi.png",
+      "konum": [
+        1.5,
+        239.8
+      ],
+      "sira_y": 454.75,
+      "not": "bekleme 2 · temiz"
+    },
+    {
+      "dosya": "araclar/araba_kir_sag_asagi.png",
+      "konum": [
+        1.5,
+        239.8
+      ],
+      "sira_y": 454.75,
+      "not": "bekleme 2 · kir"
+    },
+    {
+      "dosya": "araclar/araba_golge_sag_asagi.png",
+      "konum": [
+        278,
+        378
+      ],
+      "sira_y": 593,
+      "not": "bekleme 1 · gölge"
+    },
+    {
+      "dosya": "araclar/araba_temiz_mercan_sag_asagi.png",
+      "konum": [
+        278,
+        378
+      ],
+      "sira_y": 593,
+      "not": "bekleme 1 · temiz"
+    },
+    {
+      "dosya": "araclar/araba_kir_sag_asagi.png",
+      "konum": [
+        278,
+        378
+      ],
+      "sira_y": 593,
+      "not": "bekleme 1 · kir"
+    },
+    {
+      "dosya": "cevre/saksi_bahce.png",
+      "konum": [
+        469,
+        659
+      ],
+      "sira_y": 754
+    },
+    {
+      "dosya": "cevre/agac_bahce.png",
+      "konum": [
+        11,
+        505
+      ],
+      "sira_y": 775
+    },
+    {
+      "dosya": "istasyon/ray_arka.png",
+      "konum": [
+        179,
+        550
+      ],
+      "sira_y": 801.25
+    },
+    {
+      "dosya": "cevre/bank.png",
+      "konum": [
+        27,
+        838
+      ],
+      "sira_y": 944.75
+    },
+    {
+      "dosya": "istasyon/basinc_unitesi.png",
+      "konum": [
+        923,
+        834
+      ],
+      "sira_y": 985.7
+    },
+    {
+      "dosya": "calisanlar/lans_kopuk.png",
+      "konum": [
+        718,
+        870
+      ],
+      "sira_y": 991.99,
+      "not": "çalışanın altında"
+    },
+    {
+      "dosya": "calisanlar/kopukleyen.png",
+      "konum": [
+        779,
+        839
+      ],
+      "sira_y": 992
+    },
+    {
+      "dosya": "kopuk/kopuk_zemin.png",
+      "konum": [
+        595,
+        936
+      ],
+      "sira_y": 994.5,
+      "not": "yere akan köpük"
+    },
+    {
+      "dosya": "araclar/araba_golge_sol_asagi.png",
+      "konum": [
+        341,
+        780.5
+      ],
+      "sira_y": 995.5,
+      "not": "yıkama (1. alan) · gölge"
+    },
+    {
+      "dosya": "araclar/araba_temiz_mavi_sol_asagi.png",
+      "konum": [
+        341,
+        780.5
+      ],
+      "sira_y": 995.5,
+      "not": "yıkama (1. alan) · temiz"
+    },
+    {
+      "dosya": "kopuk/alan1_araba_kopugu.png",
+      "konum": [
+        531,
+        811
+      ],
+      "sira_y": 996,
+      "not": "yıkanan arabanın köpüğü"
+    },
+    {
+      "dosya": "istasyon/kopuk_tanki.png",
+      "konum": [
+        844,
+        894
+      ],
+      "sira_y": 1026.3
+    },
+    {
+      "dosya": "istasyon/ray_on_direk.png",
+      "konum": [
+        181,
+        791
+      ],
+      "sira_y": 1028.75
+    },
+    {
+      "dosya": "calisanlar/lans_durulama.png",
+      "konum": [
+        451.5,
+        1036.8
+      ],
+      "sira_y": 1147.74,
+      "not": "çalışanın altında"
+    },
+    {
+      "dosya": "calisanlar/durulayan.png",
+      "konum": [
+        516.5,
+        994.8
+      ],
+      "sira_y": 1147.75
+    },
+    {
+      "dosya": "su/su_jeti.png",
+      "konum": [
+        447,
+        958
+      ],
+      "sira_y": 1147.85,
+      "not": "su jeti"
+    },
+    {
+      "dosya": "su/su_sicramasi.png",
+      "konum": [
+        598,
+        929
+      ],
+      "sira_y": 1147.95,
+      "not": "sıçrama"
+    },
+    {
+      "dosya": "cevre/koni.png",
+      "konum": [
+        544,
+        1154
+      ],
+      "sira_y": 1214.25
+    },
+    {
+      "dosya": "cevre/agac_alt_1.png",
+      "konum": [
+        -2,
+        1084
+      ],
+      "sira_y": 1279
+    },
+    {
+      "dosya": "istasyon/kemer_arka_direk.png",
+      "konum": [
+        537,
+        1106
+      ],
+      "sira_y": 1349.7
+    },
+    {
+      "dosya": "cevre/lamba.png",
+      "konum": [
+        246,
+        1086
+      ],
+      "sira_y": 1384
+    },
+    {
+      "dosya": "istasyon/kemer_kiris.png",
+      "konum": [
+        531,
+        1079
+      ],
+      "sira_y": 1412
+    },
+    {
+      "dosya": "istasyon/kemer_on_direk.png",
+      "konum": [
+        534,
+        1209
+      ],
+      "sira_y": 1452.95
+    },
+    {
+      "dosya": "araclar/araba_golge_sag_asagi.png",
+      "konum": [
+        624.5,
+        1279.3
+      ],
+      "sira_y": 1494.25,
+      "not": "çıkış (kurutmadan çıkan) · gölge"
+    },
+    {
+      "dosya": "araclar/araba_temiz_turuncu_sag_asagi.png",
+      "konum": [
+        624.5,
+        1279.3
+      ],
+      "sira_y": 1494.25,
+      "not": "çıkış (kurutmadan çıkan) · temiz"
+    },
+    {
+      "dosya": "su/parilti.png",
+      "konum": [
+        840.5,
+        1335.6
+      ],
+      "sira_y": 1494.55,
+      "not": "parıltı"
+    },
+    {
+      "dosya": "su/parilti.png",
+      "konum": [
+        882.5,
+        1459.3
+      ],
+      "sira_y": 1494.55,
+      "not": "parıltı"
+    },
+    {
+      "dosya": "calisanlar/havlu.png",
+      "konum": [
+        660.5,
+        1383.8
+      ],
+      "sira_y": 1525.74,
+      "not": "çalışanın altında"
+    },
+    {
+      "dosya": "calisanlar/havlu_sallayan.png",
+      "konum": [
+        595.5,
+        1372.8
+      ],
+      "sira_y": 1525.75
+    },
+    {
+      "dosya": "cevre/agac_alt_2.png",
+      "konum": [
+        72,
+        1269
+      ],
+      "sira_y": 1531
+    },
+    {
+      "dosya": "cevre/agac_alt_3.png",
+      "konum": [
+        772,
+        1599
+      ],
+      "sira_y": 1870.5
+    },
+    {
+      "dosya": "arayuz/alan2_arti.png",
+      "konum": [
+        862,
+        1093
+      ],
+      "sira_y": null,
+      "not": "arayüz"
+    },
+    {
+      "dosya": "arayuz/ust_cubuk_zemin.png",
+      "konum": [
+        181,
+        35
+      ],
+      "sira_y": null,
+      "not": "arayüz"
+    },
+    {
+      "dosya": "arayuz/ikon_bakiye.png",
+      "konum": [
+        204,
+        54
+      ],
+      "sira_y": null,
+      "not": "arayüz"
+    },
+    {
+      "dosya": "arayuz/ikon_gelir.png",
+      "konum": [
+        462,
+        68
+      ],
+      "sira_y": null,
+      "not": "arayüz"
+    },
+    {
+      "dosya": "arayuz/gelistir_zemin.png",
+      "konum": [
+        325,
+        1743
+      ],
+      "sira_y": null,
+      "not": "arayüz"
+    },
+    {
+      "dosya": "arayuz/gelistir_ikon.png",
+      "konum": [
+        361,
+        1767
+      ],
+      "sira_y": null,
+      "not": "arayüz"
+    }
+  ],
+  "katmanlar": [
+    {
+      "dosya": "cevre/arka_plan.png",
+      "grup": "cevre",
+      "konum": [
+        0,
+        0
+      ],
+      "boyut": [
+        1080,
+        1920
+      ],
+      "not": "Opak. Yol, zemin, kaldırımlar, arkadaki evler, yeşil kapılı ofis, ofis saksıları, üst ağaçlar. İstasyon zeminleri, araç, çalışan, köpük, su ve arayüz yok."
+    },
+    {
+      "dosya": "cevre/saksi_bahce.png",
+      "grup": "cevre",
+      "konum": [
+        469,
+        659
+      ],
+      "boyut": [
+        81,
+        110
+      ],
+      "zemin_noktasi": [
+        504,
+        754
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        35,
+        95
+      ],
+      "dunya": [
+        0.8,
+        3.6
+      ],
+      "not": "bahçe saksısı"
+    },
+    {
+      "dosya": "cevre/agac_bahce.png",
+      "grup": "cevre",
+      "konum": [
+        11,
+        505
+      ],
+      "boyut": [
+        262,
+        310
+      ],
+      "zemin_noktasi": [
+        126,
+        775
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        115,
+        270
+      ],
+      "dunya": [
+        -1.6,
+        6.6
+      ],
+      "not": "bahçe ağacı"
+    },
+    {
+      "dosya": "istasyon/ray_arka.png",
+      "grup": "istasyon",
+      "konum": [
+        179,
+        550
+      ],
+      "boyut": [
+        510,
+        284
+      ],
+      "zemin_noktasi": [
+        661.5,
+        801.3
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        482.5,
+        251.3
+      ],
+      "dunya": [
+        2.6,
+        3.15
+      ],
+      "not": "1. alanın sarı rayı: uzak direk + kiriş + püskürtme uçları (arabanın arkasında)"
+    },
+    {
+      "dosya": "cevre/bank.png",
+      "grup": "cevre",
+      "konum": [
+        27,
+        838
+      ],
+      "boyut": [
+        218,
+        153
+      ],
+      "zemin_noktasi": [
+        108.5,
+        944.8
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        81.5,
+        106.8
+      ],
+      "dunya": [
+        0.7,
+        9.15
+      ],
+      "not": "bank"
+    },
+    {
+      "dosya": "istasyon/basinc_unitesi.png",
+      "grup": "istasyon",
+      "konum": [
+        923,
+        834
+      ],
+      "boyut": [
+        159,
+        180
+      ],
+      "zemin_noktasi": [
+        953.4,
+        985.7
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        30.4,
+        151.7
+      ],
+      "dunya": [
+        7.32,
+        3.7
+      ],
+      "not": "sarı basınç ünitesi"
+    },
+    {
+      "dosya": "istasyon/kopuk_tanki.png",
+      "grup": "istasyon",
+      "konum": [
+        844,
+        894
+      ],
+      "boyut": [
+        132,
+        156
+      ],
+      "zemin_noktasi": [
+        870.8,
+        1026.3
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        26.8,
+        132.3
+      ],
+      "dunya": [
+        7.31,
+        4.87
+      ],
+      "not": "köpük tankı"
+    },
+    {
+      "dosya": "istasyon/ray_on_direk.png",
+      "grup": "istasyon",
+      "konum": [
+        181,
+        791
+      ],
+      "boyut": [
+        51,
+        253
+      ],
+      "zemin_noktasi": [
+        206.5,
+        1028.8
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        25.5,
+        237.8
+      ],
+      "dunya": [
+        2.6,
+        9.65
+      ],
+      "not": "rayın yakın direği"
+    },
+    {
+      "dosya": "cevre/koni.png",
+      "grup": "cevre",
+      "konum": [
+        544,
+        1154
+      ],
+      "boyut": [
+        65,
+        74
+      ],
+      "zemin_noktasi": [
+        570.5,
+        1214.3
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        26.5,
+        60.3
+      ],
+      "dunya": [
+        7.85,
+        9.7
+      ],
+      "not": "trafik konisi (2. alan kilitliyken)"
+    },
+    {
+      "dosya": "cevre/agac_alt_1.png",
+      "grup": "cevre",
+      "konum": [
+        -2,
+        1084
+      ],
+      "boyut": [
+        59,
+        233
+      ],
+      "zemin_noktasi": [
+        -98,
+        1279
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        -96,
+        195
+      ],
+      "dunya": [
+        4,
+        15.4
+      ],
+      "not": "alt ağaç (sol kenarda kesik: yalnız görünen dilim)"
+    },
+    {
+      "dosya": "istasyon/kemer_arka_direk.png",
+      "grup": "istasyon",
+      "konum": [
+        537,
+        1106
+      ],
+      "boyut": [
+        386,
+        397
+      ],
+      "zemin_noktasi": [
+        778.4,
+        1349.7
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        241.4,
+        243.7
+      ],
+      "dunya": [
+        11.27,
+        10.15
+      ],
+      "not": "kurutma kemeri uzak direk + gölge: arabanın ARKASINDA"
+    },
+    {
+      "dosya": "cevre/lamba.png",
+      "grup": "cevre",
+      "konum": [
+        246,
+        1086
+      ],
+      "boyut": [
+        106,
+        313
+      ],
+      "zemin_noktasi": [
+        280,
+        1384
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        34,
+        298
+      ],
+      "dunya": [
+        8.2,
+        14.2
+      ],
+      "not": "sokak lambası"
+    },
+    {
+      "dosya": "istasyon/kemer_kiris.png",
+      "grup": "istasyon",
+      "konum": [
+        531,
+        1079
+      ],
+      "boyut": [
+        289,
+        195
+      ],
+      "zemin_noktasi": [
+        700,
+        1412
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        169,
+        333
+      ],
+      "dunya": [
+        11.6,
+        11.6
+      ],
+      "not": "kurutma kemeri üst kirişi ve üfleme uçları: altından geçen arabanın ÖNÜNDE"
+    },
+    {
+      "dosya": "istasyon/kemer_on_direk.png",
+      "grup": "istasyon",
+      "konum": [
+        534,
+        1209
+      ],
+      "boyut": [
+        76,
+        265
+      ],
+      "zemin_noktasi": [
+        571.9,
+        1452.9
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        37.9,
+        243.9
+      ],
+      "dunya": [
+        11.27,
+        13.1
+      ],
+      "not": "kurutma kemeri yakın direği: geçen arabanın ÖNÜNDE"
+    },
+    {
+      "dosya": "cevre/agac_alt_2.png",
+      "grup": "cevre",
+      "konum": [
+        72,
+        1269
+      ],
+      "boyut": [
+        250,
+        301
+      ],
+      "zemin_noktasi": [
+        182,
+        1531
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        110,
+        262
+      ],
+      "dunya": [
+        9.6,
+        17
+      ],
+      "not": "alt ağaç"
+    },
+    {
+      "dosya": "cevre/agac_alt_3.png",
+      "grup": "cevre",
+      "konum": [
+        772,
+        1599
+      ],
+      "boyut": [
+        264,
+        312
+      ],
+      "zemin_noktasi": [
+        889,
+        1870.5
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        117,
+        271.5
+      ],
+      "dunya": [
+        19.5,
+        16.8
+      ],
+      "not": "alt ağaç"
+    },
+    {
+      "dosya": "istasyon/alan1_zemin.png",
+      "grup": "istasyon",
+      "konum": [
+        183,
+        788
+      ],
+      "boyut": [
+        810,
+        408
+      ],
+      "not": "1. yıkama alanının turkuaz zemini ve ızgarası (zemin katmanı, arabaların altında)"
+    },
+    {
+      "dosya": "istasyon/alan1_su_birikintisi.png",
+      "grup": "istasyon",
+      "konum": [
+        235,
+        1018
+      ],
+      "boyut": [
+        308,
+        148
+      ],
+      "not": "1. alandaki su birikintileri (zemin katmanı)"
+    },
+    {
+      "dosya": "istasyon/alan2_kilitli_zemin.png",
+      "grup": "istasyon",
+      "konum": [
+        530,
+        962
+      ],
+      "boyut": [
+        552,
+        396
+      ],
+      "not": "2. alan kilitliyken kesik çizgili zemin (onaylı karede görünen)"
+    },
+    {
+      "dosya": "istasyon/alan2_acik_zemin.png",
+      "grup": "istasyon",
+      "konum": [
+        519,
+        956
+      ],
+      "boyut": [
+        563,
+        408
+      ],
+      "not": "2. alan açılınca (onaylı karede yok; 1. alanla aynı çizim)"
+    },
+    {
+      "dosya": "istasyon/kurutma_zemini.png",
+      "grup": "istasyon",
+      "konum": [
+        540,
+        1331
+      ],
+      "boyut": [
+        295,
+        150
+      ],
+      "not": "kurutma kemerinin altındaki sarı çizgili zemin"
+    },
+    {
+      "dosya": "araclar/araba_temiz_mavi_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_turuncu_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_mercan_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_yesil_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_mor_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_golge_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_kir_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_yikama_maskesi_sag_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_mavi_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_turuncu_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_mercan_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_yesil_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_temiz_mor_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_golge_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_kir_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "araclar/araba_yikama_maskesi_sol_asagi.png",
+      "grup": "araclar",
+      "konum": [
+        460,
+        385
+      ],
+      "boyut": [
+        480,
+        340
+      ]
+    },
+    {
+      "dosya": "kopuk/kopuk_1.png",
+      "grup": "kopuk",
+      "konum": [
+        510,
+        940
+      ],
+      "boyut": [
+        59,
+        47
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        30,
+        20
+      ],
+      "not": "tek köpük öbeği (Godot’ta araba üstüne damga)"
+    },
+    {
+      "dosya": "kopuk/kopuk_2.png",
+      "grup": "kopuk",
+      "konum": [
+        506,
+        923
+      ],
+      "boyut": [
+        78,
+        70
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        34,
+        37
+      ],
+      "not": "tek köpük öbeği (Godot’ta araba üstüne damga)"
+    },
+    {
+      "dosya": "kopuk/kopuk_3.png",
+      "grup": "kopuk",
+      "konum": [
+        483,
+        915
+      ],
+      "boyut": [
+        118,
+        91
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        57,
+        45
+      ],
+      "not": "tek köpük öbeği (Godot’ta araba üstüne damga)"
+    },
+    {
+      "dosya": "kopuk/kopuk_4.png",
+      "grup": "kopuk",
+      "konum": [
+        467,
+        910
+      ],
+      "boyut": [
+        141,
+        104
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        73,
+        50
+      ],
+      "not": "tek köpük öbeği (Godot’ta araba üstüne damga)"
+    },
+    {
+      "dosya": "kopuk/kopuk_5.png",
+      "grup": "kopuk",
+      "konum": [
+        488,
+        934
+      ],
+      "boyut": [
+        113,
+        59
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        52,
+        26
+      ],
+      "not": "tek köpük öbeği (Godot’ta araba üstüne damga)"
+    },
+    {
+      "dosya": "kopuk/kopuk_6.png",
+      "grup": "kopuk",
+      "konum": [
+        492,
+        909
+      ],
+      "boyut": [
+        103,
+        110
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        48,
+        51
+      ],
+      "not": "tek köpük öbeği (Godot’ta araba üstüne damga)"
+    },
+    {
+      "dosya": "kopuk/alan1_araba_kopugu.png",
+      "grup": "kopuk",
+      "konum": [
+        531,
+        811
+      ],
+      "boyut": [
+        235,
+        184
+      ],
+      "not": "onaylı karedeki yıkanan arabanın köpüğü (araba siluetine kırpılmış, tek parça)"
+    },
+    {
+      "dosya": "kopuk/kopuk_zemin.png",
+      "grup": "kopuk",
+      "konum": [
+        595,
+        936
+      ],
+      "boyut": [
+        258,
+        135
+      ],
+      "not": "yıkanan arabanın yanından yere akan köpük (onaylı karedeki yerinde)"
+    },
+    {
+      "dosya": "calisanlar/durulayan.png",
+      "grup": "calisanlar",
+      "konum": [
+        516.5,
+        994.75
+      ],
+      "boyut": [
+        89,
+        168
+      ],
+      "zemin_noktasi": [
+        556.5,
+        1147.8
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        40,
+        153
+      ],
+      "dunya": [
+        6.8,
+        8.85
+      ],
+      "not": "durulayan çalışan (elindeki alet ayrı)"
+    },
+    {
+      "dosya": "calisanlar/lans_durulama.png",
+      "grup": "calisanlar",
+      "konum": [
+        451.5,
+        1036.75
+      ],
+      "boyut": [
+        83,
+        39
+      ],
+      "zemin_noktasi": [
+        556.5,
+        1147.8
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        105,
+        111
+      ],
+      "dunya": [
+        6.8,
+        8.85
+      ],
+      "altinda_kaldigi": "calisanlar/durulayan.png",
+      "not": "lans (hortum ucu)"
+    },
+    {
+      "dosya": "calisanlar/kopukleyen.png",
+      "grup": "calisanlar",
+      "konum": [
+        779,
+        839
+      ],
+      "boyut": [
+        89,
+        168
+      ],
+      "zemin_noktasi": [
+        819,
+        992
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        40,
+        153
+      ],
+      "dunya": [
+        6.45,
+        4.75
+      ],
+      "not": "köpükleyen çalışan (elindeki alet ayrı)"
+    },
+    {
+      "dosya": "calisanlar/lans_kopuk.png",
+      "grup": "calisanlar",
+      "konum": [
+        718,
+        870
+      ],
+      "boyut": [
+        79,
+        48
+      ],
+      "zemin_noktasi": [
+        819,
+        992
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        101,
+        122
+      ],
+      "dunya": [
+        6.45,
+        4.75
+      ],
+      "altinda_kaldigi": "calisanlar/kopukleyen.png",
+      "not": "lans (hortum ucu)"
+    },
+    {
+      "dosya": "calisanlar/havlu_sallayan.png",
+      "grup": "calisanlar",
+      "konum": [
+        595.5,
+        1372.75
+      ],
+      "boyut": [
+        85,
+        168
+      ],
+      "zemin_noktasi": [
+        626.5,
+        1525.8
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        31,
+        153
+      ],
+      "dunya": [
+        12.7,
+        13.75
+      ],
+      "not": "kurutma çıkışında havlu sallayan çalışan (elindeki alet ayrı)"
+    },
+    {
+      "dosya": "calisanlar/havlu.png",
+      "grup": "calisanlar",
+      "konum": [
+        660.5,
+        1383.75
+      ],
+      "boyut": [
+        50,
+        52
+      ],
+      "zemin_noktasi": [
+        626.5,
+        1525.8
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        -34,
+        142
+      ],
+      "dunya": [
+        12.7,
+        13.75
+      ],
+      "altinda_kaldigi": "calisanlar/havlu_sallayan.png",
+      "not": "kurulama havlusu"
+    },
+    {
+      "dosya": "su/su_jeti.png",
+      "grup": "su",
+      "konum": [
+        447,
+        958
+      ],
+      "boyut": [
+        201,
+        100
+      ],
+      "not": "durulayanın lansından arabaya su jeti (Godot’ta Line2D ile de çizilebilir: renk ve kalınlıklar aşağıda)"
+    },
+    {
+      "dosya": "su/su_sicramasi.png",
+      "grup": "su",
+      "konum": [
+        598,
+        929
+      ],
+      "boyut": [
+        93,
+        67
+      ],
+      "zemin_noktasi": [
+        634.2,
+        971
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        36.2,
+        42
+      ],
+      "not": "jetin çarptığı yerdeki damlalar"
+    },
+    {
+      "dosya": "su/parilti.png",
+      "grup": "su",
+      "konum": [
+        516,
+        936
+      ],
+      "boyut": [
+        48,
+        48
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        24,
+        24
+      ],
+      "not": "temiz araba parıltısı"
+    },
+    {
+      "dosya": "su/su_damlasi.png",
+      "grup": "su",
+      "konum": [
+        531,
+        940
+      ],
+      "boyut": [
+        18,
+        34
+      ],
+      "zemin_noktasi": [
+        540,
+        960
+      ],
+      "zemin_noktasi_sprite_icinde": [
+        9,
+        20
+      ],
+      "not": "tek damla (onaylı karede yok, animasyon için)"
+    },
+    {
+      "dosya": "arayuz/ust_cubuk_zemin.png",
+      "grup": "arayuz",
+      "konum": [
+        181,
+        35
+      ],
+      "boyut": [
+        520,
+        105
+      ],
+      "not": "üst gelir çubuğu zemini + ayırıcı, rakamsız"
+    },
+    {
+      "dosya": "arayuz/ikon_bakiye.png",
+      "grup": "arayuz",
+      "konum": [
+        204,
+        54
+      ],
+      "boyut": [
+        64,
+        64
+      ],
+      "not": "bakiye simgesi (₺ işareti simgenin parçası, rakam değil)"
+    },
+    {
+      "dosya": "arayuz/ikon_gelir.png",
+      "grup": "arayuz",
+      "konum": [
+        462,
+        68
+      ],
+      "boyut": [
+        61,
+        38
+      ],
+      "not": "dakikalık gelir simgesi"
+    },
+    {
+      "dosya": "arayuz/gelistir_zemin.png",
+      "grup": "arayuz",
+      "konum": [
+        325,
+        1743
+      ],
+      "boyut": [
+        430,
+        131
+      ],
+      "not": "Geliştir düğmesinin zemini (gölge ve parlama dahil), yazısız"
+    },
+    {
+      "dosya": "arayuz/gelistir_ikon.png",
+      "grup": "arayuz",
+      "konum": [
+        361,
+        1767
+      ],
+      "boyut": [
+        78,
+        78
+      ],
+      "not": "Geliştir düğmesinin ok simgesi"
+    },
+    {
+      "dosya": "arayuz/alan2_arti.png",
+      "grup": "arayuz",
+      "konum": [
+        862,
+        1093
+      ],
+      "boyut": [
+        124,
+        137
+      ],
+      "not": "2. alan artısı (dokunulabilir düğme)"
+    }
+  ],
+  "araclar": {
+    "cerceve": [
+      480,
+      340
+    ],
+    "cerceve_ici_zemin_noktasi": [
+      240,
+      215
+    ],
+    "sira": "gölge, temiz, kir; köpük üstte; su bandı yikama_maskesi ile kırpılır",
+    "yikama": "Kir katmanının alpha’sı burundan arkaya silinir (burun_zemin → arka_zemin, çerçeve koordinatı).",
+    "yonler": {
+      "sag_asagi": {
+        "yon": "sağ-aşağı (+x): kuyruk, kurutma, çıkış",
+        "burun_zemin": [
+          362.5,
+          276.3
+        ],
+        "arka_zemin": [
+          117.5,
+          153.8
+        ],
+        "dosyalar": {
+          "temiz_mavi": "araclar/araba_temiz_mavi_sag_asagi.png",
+          "temiz_turuncu": "araclar/araba_temiz_turuncu_sag_asagi.png",
+          "temiz_mercan": "araclar/araba_temiz_mercan_sag_asagi.png",
+          "temiz_yesil": "araclar/araba_temiz_yesil_sag_asagi.png",
+          "temiz_mor": "araclar/araba_temiz_mor_sag_asagi.png",
+          "golge": "araclar/araba_golge_sag_asagi.png",
+          "kir": "araclar/araba_kir_sag_asagi.png",
+          "yikama_maskesi": "araclar/araba_yikama_maskesi_sag_asagi.png"
+        }
+      },
+      "sol_asagi": {
+        "yon": "sol-aşağı (+y): yıkama alanları",
+        "burun_zemin": [
+          117.5,
+          276.3
+        ],
+        "arka_zemin": [
+          362.5,
+          153.8
+        ],
+        "dosyalar": {
+          "temiz_mavi": "araclar/araba_temiz_mavi_sol_asagi.png",
+          "temiz_turuncu": "araclar/araba_temiz_turuncu_sol_asagi.png",
+          "temiz_mercan": "araclar/araba_temiz_mercan_sol_asagi.png",
+          "temiz_yesil": "araclar/araba_temiz_yesil_sol_asagi.png",
+          "temiz_mor": "araclar/araba_temiz_mor_sol_asagi.png",
+          "golge": "araclar/araba_golge_sol_asagi.png",
+          "kir": "araclar/araba_kir_sol_asagi.png",
+          "yikama_maskesi": "araclar/araba_yikama_maskesi_sol_asagi.png"
+        }
+      }
+    },
+    "renkler": {
+      "mavi": "#2f6fe0",
+      "turuncu": "#f6a12e",
+      "mercan": "#ef6a4c",
+      "yesil": "#55bf9c",
+      "mor": "#9b7fd1"
+    }
+  },
+  "calisanlar": {
+    "durulayan": {
+      "govde": "calisanlar/durulayan.png",
+      "alet": "calisanlar/lans_durulama.png",
+      "ayak": [
+        556.5,
+        1147.8
+      ],
+      "el": [
+        526.5,
+        1066.8
+      ],
+      "lans_ucu": [
+        460,
+        1045
+      ],
+      "dunya": [
+        6.8,
+        8.85
+      ]
+    },
+    "kopukleyen": {
+      "govde": "calisanlar/kopukleyen.png",
+      "alet": "calisanlar/lans_kopuk.png",
+      "ayak": [
+        819,
+        992
+      ],
+      "el": [
+        789,
+        909.4
+      ],
+      "lans_ucu": [
+        726.4,
+        878.1
+      ],
+      "dunya": [
+        6.45,
+        4.75
+      ]
+    },
+    "havlu_sallayan": {
+      "govde": "calisanlar/havlu_sallayan.png",
+      "alet": "calisanlar/havlu.png",
+      "ayak": [
+        626.5,
+        1525.8
+      ],
+      "el": [
+        670.5,
+        1401.9
+      ],
+      "dunya": [
+        12.7,
+        13.75
+      ]
+    }
+  },
+  "su_jeti": {
+    "baslangic": [
+      460,
+      1045
+    ],
+    "bitis": [
+      634.2,
+      971
+    ],
+    "renkler": {
+      "dis": "#1f2440",
+      "govde": "#33c6bd",
+      "cekirdek": "#ffffff"
+    },
+    "kalinlik_px": {
+      "dis": 22,
+      "govde": 15,
+      "cekirdek": 5
+    },
+    "egri": "orta nokta 22 px yukarıda (quadratic)"
+  },
+  "noktalar": {
+    "not": "Araç zemin merkezi. yon = araba katmanının yönü.",
+    "giris": {
+      "ad": "giris",
+      "dunya": [
+        -14,
+        1.2
+      ],
+      "ekran": [
+        -364,
+        152
+      ],
+      "yon": "sag_asagi",
+      "not": "ekran dışından kuyruğa giriş"
+    },
+    "bekleme": [
+      {
+        "ad": "bekleme_1",
+        "dunya": [
+          -1.4,
+          1.2
+        ],
+        "ekran": [
+          518,
+          593
+        ],
+        "yon": "sag_asagi",
+        "not": "onaylı karede dolu"
+      },
+      {
+        "ad": "bekleme_2",
+        "dunya": [
+          -5.35,
+          1.2
+        ],
+        "ekran": [
+          241.5,
+          454.8
+        ],
+        "yon": "sag_asagi",
+        "not": "onaylı karede dolu"
+      },
+      {
+        "ad": "bekleme_3",
+        "dunya": [
+          -9.3,
+          1.2
+        ],
+        "ekran": [
+          -35,
+          316.5
+        ],
+        "yon": "sag_asagi",
+        "not": "onaylı karede dolu"
+      },
+      {
+        "ad": "bekleme_4",
+        "dunya": [
+          -13.25,
+          1.2
+        ],
+        "ekran": [
+          -311.5,
+          178.3
+        ],
+        "yon": "sag_asagi",
+        "not": "ekran dışında"
+      }
+    ],
+    "alan1_donus": {
+      "ad": "alan1_donus",
+      "dunya": [
+        4.8,
+        1.2
+      ],
+      "ekran": [
+        952,
+        810
+      ],
+      "yon": "sag_asagi→sol_asagi",
+      "not": "kuyruktan 1. alana dönüş"
+    },
+    "yikama_alan1": {
+      "ad": "yikama_alan1",
+      "dunya": [
+        4.8,
+        6.5
+      ],
+      "ekran": [
+        581,
+        995.5
+      ],
+      "yon": "sol_asagi",
+      "not": "onaylı karede mavi araba"
+    },
+    "alan2_donus": {
+      "ad": "alan2_donus",
+      "dunya": [
+        9.6,
+        1.2
+      ],
+      "ekran": [
+        1288,
+        978
+      ],
+      "yon": "sag_asagi→sol_asagi",
+      "not": "2. alan açılınca"
+    },
+    "yikama_alan2": {
+      "ad": "yikama_alan2",
+      "dunya": [
+        9.6,
+        6.5
+      ],
+      "ekran": [
+        917,
+        1163.5
+      ],
+      "yon": "sol_asagi",
+      "not": "2. alan açılınca"
+    },
+    "cikis_seridine_donus_alan1": {
+      "ad": "cikis_seridine_donus_alan1",
+      "dunya": [
+        4.8,
+        11.6
+      ],
+      "ekran": [
+        224,
+        1174
+      ],
+      "yon": "sol_asagi→sag_asagi",
+      "not": ""
+    },
+    "cikis_seridine_donus_alan2": {
+      "ad": "cikis_seridine_donus_alan2",
+      "dunya": [
+        9.6,
+        11.6
+      ],
+      "ekran": [
+        560,
+        1342
+      ],
+      "yon": "sol_asagi→sag_asagi",
+      "not": ""
+    },
+    "kurulama_bekleme": {
+      "ad": "kurulama_bekleme",
+      "dunya": [
+        7.3,
+        11.6
+      ],
+      "ekran": [
+        399,
+        1261.5
+      ],
+      "yon": "sag_asagi",
+      "not": "kemerin önünde sıra"
+    },
+    "kurulama": {
+      "ad": "kurulama",
+      "dunya": [
+        11.3,
+        11.6
+      ],
+      "ekran": [
+        679,
+        1401.5
+      ],
+      "yon": "sag_asagi",
+      "not": "kemerin altında"
+    },
+    "cikis": {
+      "ad": "cikis",
+      "dunya": [
+        13.95,
+        11.6
+      ],
+      "ekran": [
+        864.5,
+        1494.3
+      ],
+      "yon": "sag_asagi",
+      "not": "onaylı karede turuncu araba"
+    },
+    "cikis_ekran_disi": {
+      "ad": "cikis_ekran_disi",
+      "dunya": [
+        21,
+        11.6
+      ],
+      "ekran": [
+        1358,
+        1741
+      ],
+      "yon": "sag_asagi",
+      "not": "sağ kenardan çıkış"
+    }
+  },
+  "arayuz_metinleri": {
+    "not": "Godot’ta gerçek metin (Label). x = sol kenar ya da merkez (align), baseline = yazı taban çizgisi. Onaylı karede yazı tipi Segoe UI Black (900); iOS’a gömülemez, aynı kalınlıkta açık lisanslı bir yazı tipi seçilmeli.",
+    "metinler": [
+      {
+        "id": "bakiye",
+        "ornek": "2.480",
+        "x": 278,
+        "baseline": 102,
+        "size": 46,
+        "color": "#1f2440",
+        "align": "left"
+      },
+      {
+        "id": "dakikalik_gelir",
+        "ornek": "450/dk",
+        "x": 530,
+        "baseline": 100,
+        "size": 34,
+        "color": "#1f2440",
+        "align": "left"
+      },
+      {
+        "id": "gelistir_yazisi",
+        "ornek": "Geliştir",
+        "x": 580,
+        "baseline": 1824,
+        "size": 52,
+        "color": "#fbf4e4",
+        "outline": "#1f2440",
+        "outline_px": 9,
+        "align": "center"
+      }
+    ]
+  },
+  "eksik": [
+    "Hortum: onaylı karede çalışanlarla ekipman arasında hortum çizgisi yok; bu yüzden hortum katmanı yok. Godot’ta su_jeti renkleriyle Line2D çizilebilir."
+  ]
+}

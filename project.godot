@@ -1,0 +1,54 @@
+; Engine configuration file.
+; Köpük Mahallesi — idle oto yıkama prototipi (dikey, iOS hedefli).
+
+config_version=5
+
+[application]
+
+config/name="Köpük Mahallesi"
+config/description="Tek yıkama noktasında otomatik işleyen idle oto yıkama döngüsü prototipi."
+run/main_scene="res://scenes/acilis.tscn"
+config/icon="res://assets/ikon/uygulama_ikonu_1024.png"
+boot_splash/bg_color=Color(0.6627451, 0.8156863, 0.4862745, 1)
+boot_splash/image="res://assets/acilis/acilis_splash.png"
+boot_splash/stretch_mode=1
+boot_splash/use_filter=true
+config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+Save="*res://scripts/save_data.gd"
+Magaza="*res://scripts/elmas_magazasi.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[oyun]
+
+; Real-money gem pack: false = not offered to players (only in TestFlight / sandbox and the desktop test store)
+elmas_satisi_canli=false
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/ceviri.tr.translation")
+locale/fallback="tr"
+
+[importer_defaults]
+
+texture={
+"mipmaps/generate": false
+}
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/canvas_textures/default_texture_filter=1
+2d/snap/snap_2d_transforms_to_pixel=true
+textures/vram_compression/import_etc2_astc=true

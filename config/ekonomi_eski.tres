@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="WashConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/wash_config.gd" id="1"]
+
+; Eski normal ekonomi (TL öncesi). Yalnız eski kayıtların tek seferlik geçişinde fiyat oranları için okunur.
+[resource]
+script = ExtResource("1")
+payout_per_car = 150
+pressure_hose_price = 120
+bay2_price = 600
+fast_dryer_price = 450
+arrival_seconds = 4.5
+max_waiting = 4
+car_speed = 360.0
+foam_seconds = 5.0
+rinse_seconds = 6.0
+pressure_hose_rinse_multiplier = 0.4
+phase_pause_seconds = 0.4
+dry_seconds = 6.0
+fast_dryer_multiplier = 0.3
+lane_a_x = 414.0
+lane_b_x = 744.0
+entry_front_y = 430.0
+entry_gap = 340.0
+bay_y = 900.0
+dryer_y = 1370.0
+spawn_y = -1000.0
+exit_y = 2350.0
+car_size = Vector2(200, 316)
+foam_stamp_count = 34
+foam_stamp_scale = Vector2(1.2, 1.9)
+vehicle_order = PackedStringArray("hatchback:mavi", "sehir_otomobili:mercan", "servis_araci:krem")
+iso_car_speed = 5.0
+iso_foam_count = 12
+iso_foam_scale = Vector2(0.75, 1)
+kaldirim_foam_seconds = 9.0
+kaldirim_rinse_seconds = 8.0
+kaldirim_dry_seconds = 7.0
+kaldirim_walk_speed = 1.6
+customer_gap_seconds = Vector2(5, 10)
+market_sampuan_price = 80
+market_jant_price = 100
+market_sunger_price = 60
+market_bez_price = 60
+sponge_foam_multiplier = 0.8
+cloth_dry_multiplier = 0.8
+satisfaction_base = 70
+satisfaction_sampuan = 10
+satisfaction_jant = 15
+reputation_window = 5
+reputation_high_threshold = 85.0
+reputation_low_threshold = 70.0
+customer_gap_high_reputation = Vector2(4, 7)
+customer_gap_low_reputation = Vector2(8, 14)
+early_arrival_after_rinse_seconds = Vector2(4, 7)
+drying_helper_price = 300
+shop_price = 800

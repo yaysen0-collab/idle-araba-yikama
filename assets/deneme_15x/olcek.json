@@ -1,0 +1,270 @@
+{
+  "olcek": 1.5,
+  "not": "Yalnızca deneme (YUKSEK15): 1x dokuların 1,5 kat çözünürlükte aynı çizimleri. Anahtar: oyunun kullandığı 1x doku; dosya: yüksek çözünürlüklü karşılığı. Normal pakete girmez.",
+  "dokular": {
+    "res://assets/asama1/kabarcik.png": {
+      "dosya": "res://assets/deneme_15x/asama1/kabarcik.png",
+      "boyut": [
+        36,
+        36
+      ],
+      "ayak_sprite": [
+        18,
+        18
+      ]
+    },
+    "res://assets/asama1/calisan_sunger.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_sunger.png",
+      "boyut": [
+        164,
+        250
+      ],
+      "ayak_sprite": [
+        92.5,
+        228.8
+      ]
+    },
+    "res://assets/asama1/calisan_bahce_hortumu.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_bahce_hortumu.png",
+      "boyut": [
+        166,
+        250
+      ],
+      "ayak_sprite": [
+        94.5,
+        228.8
+      ]
+    },
+    "res://assets/asama1/calisan_basincli_lans.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_basincli_lans.png",
+      "boyut": [
+        228,
+        250
+      ],
+      "ayak_sprite": [
+        156.5,
+        228.8
+      ]
+    },
+    "res://assets/asama1/calisan_bez.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_bez.png",
+      "boyut": [
+        178,
+        250
+      ],
+      "ayak_sprite": [
+        106.5,
+        228.8
+      ]
+    },
+    "res://assets/asama1/calisan_sunger_pro.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_sunger_pro.png",
+      "boyut": [
+        167,
+        250
+      ],
+      "ayak_sprite": [
+        95.5,
+        228.8
+      ]
+    },
+    "res://assets/asama1/calisan_bez_mikro.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_bez_mikro.png",
+      "boyut": [
+        178,
+        250
+      ],
+      "ayak_sprite": [
+        106.5,
+        228.8
+      ]
+    },
+    "res://assets/asama1/calisan_bos_mikro.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_bos_mikro.png",
+      "boyut": [
+        163,
+        250
+      ],
+      "ayak_sprite": [
+        91.5,
+        228.8
+      ]
+    },
+    "res://assets/asama1/calisan_bos.png": {
+      "dosya": "res://assets/deneme_15x/asama1/calisan_bos.png",
+      "boyut": [
+        163,
+        250
+      ],
+      "ayak_sprite": [
+        91.5,
+        228.8
+      ]
+    },
+    "res://assets/izometrik/sahne/kopuk/kopuk_1.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/sahne/kopuk/kopuk_1.png",
+      "boyut": [
+        85,
+        67
+      ],
+      "merkez": [
+        43,
+        28
+      ]
+    },
+    "res://assets/izometrik/sahne/kopuk/kopuk_2.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/sahne/kopuk/kopuk_2.png",
+      "boyut": [
+        115,
+        103
+      ],
+      "merkez": [
+        50,
+        55
+      ]
+    },
+    "res://assets/izometrik/sahne/kopuk/kopuk_3.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/sahne/kopuk/kopuk_3.png",
+      "boyut": [
+        175,
+        135
+      ],
+      "merkez": [
+        85,
+        66
+      ]
+    },
+    "res://assets/izometrik/sahne/kopuk/kopuk_4.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/sahne/kopuk/kopuk_4.png",
+      "boyut": [
+        209,
+        153
+      ],
+      "merkez": [
+        108,
+        73
+      ]
+    },
+    "res://assets/izometrik/sahne/kopuk/kopuk_5.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/sahne/kopuk/kopuk_5.png",
+      "boyut": [
+        166,
+        85
+      ],
+      "merkez": [
+        76,
+        37
+      ]
+    },
+    "res://assets/izometrik/sahne/kopuk/kopuk_6.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/sahne/kopuk/kopuk_6.png",
+      "boyut": [
+        153,
+        163
+      ],
+      "merkez": [
+        71,
+        76
+      ]
+    },
+    "res://assets/izometrik/sahne/su/su_damlasi.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/sahne/su/su_damlasi.png",
+      "boyut": [
+        24,
+        47
+      ],
+      "merkez": [
+        12,
+        28
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_mavi_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_temiz_mavi_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_turuncu_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_temiz_turuncu_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_mercan_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_temiz_mercan_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_yesil_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_temiz_yesil_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_mor_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_temiz_mor_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_golge_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_golge_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_kir_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_kir_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    },
+    "res://assets/izometrik/araclar_arka/hatchback/araba_yikama_maskesi_sag_yukari.png": {
+      "dosya": "res://assets/deneme_15x/izometrik/araclar_arka/hatchback/araba_yikama_maskesi_sag_yukari.png",
+      "boyut": [
+        721,
+        511
+      ],
+      "referans": [
+        360,
+        323
+      ]
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "not": "godot_iso_hazirla.js üretti. Her model: çerçeve, zemin referans noktası, yönlere göre katman dosyaları ve yıkama süpürmesi (burundan arkaya). sag_yukari: cebe burnu dönük yön (arac_arka.js), dosya yolları tam res:// yolu. Araç detayları ve bütün katmanlar arac_detay.js ile tek geometriden yeniden üretildi.",
+  "modeller": {
+    "hatchback": {
+      "klasor": "res://assets/izometrik/sahne/",
+      "cerceve": [
+        480,
+        340
+      ],
+      "referans": [
+        240,
+        215
+      ],
+      "uzunluk_m": 3.48,
+      "genislik_m": 1.76,
+      "yukseklik_m": 1.52,
+      "yonler": {
+        "sag_asagi": {
+          "temiz": {
+            "mavi": "araclar/araba_temiz_mavi_sag_asagi.png",
+            "turuncu": "araclar/araba_temiz_turuncu_sag_asagi.png",
+            "mercan": "araclar/araba_temiz_mercan_sag_asagi.png",
+            "yesil": "araclar/araba_temiz_yesil_sag_asagi.png",
+            "mor": "araclar/araba_temiz_mor_sag_asagi.png"
+          },
+          "golge": "araclar/araba_golge_sag_asagi.png",
+          "kir": "araclar/araba_kir_sag_asagi.png",
+          "maske": "araclar/araba_yikama_maskesi_sag_asagi.png",
+          "supurme": {
+            "origin": [
+              362.5,
+              276.3
+            ],
+            "axis": [
+              -245,
+              -122.5
+            ],
+            "t_min": -0.0901,
+            "t_max": 1.2291
+          }
+        },
+        "sol_asagi": {
+          "temiz": {
+            "mavi": "araclar/araba_temiz_mavi_sol_asagi.png",
+            "turuncu": "araclar/araba_temiz_turuncu_sol_asagi.png",
+            "mercan": "araclar/araba_temiz_mercan_sol_asagi.png",
+            "yesil": "araclar/araba_temiz_yesil_sol_asagi.png",
+            "mor": "araclar/araba_temiz_mor_sol_asagi.png"
+          },
+          "golge": "araclar/araba_golge_sol_asagi.png",
+          "kir": "araclar/araba_kir_sol_asagi.png",
+          "maske": "araclar/araba_yikama_maskesi_sol_asagi.png",
+          "supurme": {
+            "origin": [
+              117.5,
+              276.3
+            ],
+            "axis": [
+              245,
+              -122.5
+            ],
+            "t_min": -0.0901,
+            "t_max": 1.2291
+          }
+        },
+        "sag_yukari": {
+          "temiz": {
+            "mavi": "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_mavi_sag_yukari.png",
+            "turuncu": "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_turuncu_sag_yukari.png",
+            "mercan": "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_mercan_sag_yukari.png",
+            "yesil": "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_yesil_sag_yukari.png",
+            "mor": "res://assets/izometrik/araclar_arka/hatchback/araba_temiz_mor_sag_yukari.png"
+          },
+          "golge": "res://assets/izometrik/araclar_arka/hatchback/araba_golge_sag_yukari.png",
+          "kir": "res://assets/izometrik/araclar_arka/hatchback/araba_kir_sag_yukari.png",
+          "maske": "res://assets/izometrik/araclar_arka/hatchback/araba_yikama_maskesi_sag_yukari.png",
+          "supurme": {
+            "origin": [
+              361.8,
+              154.1
+            ],
+            "axis": [
+              -243.60000000000002,
+              121.79999999999998
+            ],
+            "t_min": -0.2233,
+            "t_max": 1.092
+          }
+        }
+      }
+    },
+    "sehir_otomobili": {
+      "klasor": "res://assets/izometrik/araclar_yeni/",
+      "cerceve": [
+        560,
+        420
+      ],
+      "referans": [
+        260,
+        290
+      ],
+      "uzunluk_m": 2.84,
+      "genislik_m": 1.68,
+      "yukseklik_m": 1.56,
+      "yonler": {
+        "sag_asagi": {
+          "temiz": {
+            "mercan": "sehir_otomobili/sehir_otomobili_temiz_mercan_sag_asagi.png",
+            "mavi": "sehir_otomobili/sehir_otomobili_temiz_mavi_sag_asagi.png",
+            "turuncu": "sehir_otomobili/sehir_otomobili_temiz_turuncu_sag_asagi.png",
+            "yesil": "sehir_otomobili/sehir_otomobili_temiz_yesil_sag_asagi.png",
+            "mor": "sehir_otomobili/sehir_otomobili_temiz_mor_sag_asagi.png"
+          },
+          "golge": "sehir_otomobili/sehir_otomobili_golge_sag_asagi.png",
+          "kir": "sehir_otomobili/sehir_otomobili_kir_sag_asagi.png",
+          "maske": "sehir_otomobili/sehir_otomobili_yikama_maskesi_sag_asagi.png",
+          "supurme": {
+            "origin": [
+              359.4,
+              339.7
+            ],
+            "axis": [
+              -198.79999999999998,
+              -99.39999999999998
+            ],
+            "t_min": -0.1087,
+            "t_max": 1.2716
+          }
+        },
+        "sol_asagi": {
+          "temiz": {
+            "mercan": "sehir_otomobili/sehir_otomobili_temiz_mercan_sol_asagi.png",
+            "mavi": "sehir_otomobili/sehir_otomobili_temiz_mavi_sol_asagi.png",
+            "turuncu": "sehir_otomobili/sehir_otomobili_temiz_turuncu_sol_asagi.png",
+            "yesil": "sehir_otomobili/sehir_otomobili_temiz_yesil_sol_asagi.png",
+            "mor": "sehir_otomobili/sehir_otomobili_temiz_mor_sol_asagi.png"
+          },
+          "golge": "sehir_otomobili/sehir_otomobili_golge_sol_asagi.png",
+          "kir": "sehir_otomobili/sehir_otomobili_kir_sol_asagi.png",
+          "maske": "sehir_otomobili/sehir_otomobili_yikama_maskesi_sol_asagi.png",
+          "supurme": {
+            "origin": [
+              160.6,
+              339.7
+            ],
+            "axis": [
+              198.79999999999998,
+              -99.39999999999998
+            ],
+            "t_min": -0.1087,
+            "t_max": 1.2716
+          }
+        },
+        "sag_yukari": {
+          "temiz": {
+            "mercan": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_temiz_mercan_sag_yukari.png",
+            "mavi": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_temiz_mavi_sag_yukari.png",
+            "turuncu": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_temiz_turuncu_sag_yukari.png",
+            "yesil": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_temiz_yesil_sag_yukari.png",
+            "mor": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_temiz_mor_sag_yukari.png"
+          },
+          "golge": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_golge_sag_yukari.png",
+          "kir": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_kir_sag_yukari.png",
+          "maske": "res://assets/izometrik/araclar_arka/sehir_otomobili/sehir_otomobili_yikama_maskesi_sag_yukari.png",
+          "supurme": {
+            "origin": [
+              359.4,
+              240.3
+            ],
+            "axis": [
+              -198.79999999999998,
+              99.39999999999998
+            ],
+            "t_min": -0.2636,
+            "t_max": 1.1087
+          }
+        }
+      }
+    },
+    "servis_araci": {
+      "klasor": "res://assets/izometrik/araclar_yeni/",
+      "cerceve": [
+        560,
+        420
+      ],
+      "referans": [
+        260,
+        290
+      ],
+      "uzunluk_m": 3.66,
+      "genislik_m": 1.8,
+      "yukseklik_m": 2.15,
+      "yonler": {
+        "sag_asagi": {
+          "temiz": {
+            "krem": "servis_araci/servis_araci_temiz_krem_sag_asagi.png",
+            "mavi": "servis_araci/servis_araci_temiz_mavi_sag_asagi.png",
+            "yesil": "servis_araci/servis_araci_temiz_yesil_sag_asagi.png"
+          },
+          "golge": "servis_araci/servis_araci_golge_sag_asagi.png",
+          "kir": "servis_araci/servis_araci_kir_sag_asagi.png",
+          "maske": "servis_araci/servis_araci_yikama_maskesi_sag_asagi.png",
+          "supurme": {
+            "origin": [
+              388.1,
+              354
+            ],
+            "axis": [
+              -256.20000000000005,
+              -128
+            ],
+            "t_min": -0.1005,
+            "t_max": 1.3673
+          }
+        },
+        "sol_asagi": {
+          "temiz": {
+            "krem": "servis_araci/servis_araci_temiz_krem_sol_asagi.png",
+            "mavi": "servis_araci/servis_araci_temiz_mavi_sol_asagi.png",
+            "yesil": "servis_araci/servis_araci_temiz_yesil_sol_asagi.png"
+          },
+          "golge": "servis_araci/servis_araci_golge_sol_asagi.png",
+          "kir": "servis_araci/servis_araci_kir_sol_asagi.png",
+          "maske": "servis_araci/servis_araci_yikama_maskesi_sol_asagi.png",
+          "supurme": {
+            "origin": [
+              131.9,
+              354
+            ],
+            "axis": [
+              256.20000000000005,
+              -128
+            ],
+            "t_min": -0.1005,
+            "t_max": 1.3673
+          }
+        },
+        "sag_yukari": {
+          "temiz": {
+            "krem": "res://assets/izometrik/araclar_arka/servis_araci/servis_araci_temiz_krem_sag_yukari.png",
+            "mavi": "res://assets/izometrik/araclar_arka/servis_araci/servis_araci_temiz_mavi_sag_yukari.png",
+            "yesil": "res://assets/izometrik/araclar_arka/servis_araci/servis_araci_temiz_yesil_sag_yukari.png"
+          },
+          "golge": "res://assets/izometrik/araclar_arka/servis_araci/servis_araci_golge_sag_yukari.png",
+          "kir": "res://assets/izometrik/araclar_arka/servis_araci/servis_araci_kir_sag_yukari.png",
+          "maske": "res://assets/izometrik/araclar_arka/servis_araci/servis_araci_yikama_maskesi_sag_yukari.png",
+          "supurme": {
+            "origin": [
+              388.1,
+              226
+            ],
+            "axis": [
+              -256.20000000000005,
+              128
+            ],
+            "t_min": -0.2316,
+            "t_max": 1.0974
+          }
+        }
+      }
+    }
+  }
+}

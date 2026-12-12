@@ -1,0 +1,308 @@
+{
+  "not": "Aşama 3 · İlk Dükkân: sokağa bakan, yan yana iki tek araçlık bölmeli küçük oto yıkama dükkânı (solda yıkama, sağda kurulama). asama3_cizim.js üretti; çizim kodu ve kamera ölçeği onaylı kareyle aynı, yalnızca orijin farklı.",
+  "kamera": {
+    "K": 70,
+    "KZ": 82.6,
+    "orijin": [
+      200,
+      900
+    ],
+    "formul": "ekran_x = OX + (x - y) * K ; ekran_y = OY + (x + y) * K / 2 - z * KZ",
+    "merkez": [
+      560,
+      1000
+    ],
+    "sinir": [
+      -270,
+      -540,
+      1350,
+      2460
+    ]
+  },
+  "yerlesim": {
+    "sidewalk_far": [
+      -1.6,
+      -0.05
+    ],
+    "curb_far": 0.12,
+    "road": [
+      0.12,
+      3.5
+    ],
+    "centre_line": 1.95,
+    "curb_near": 3.67,
+    "sidewalk_near": [
+      3.67,
+      5.1
+    ],
+    "lane_y": 1,
+    "spawn_x": -15,
+    "exit_x": 16.5,
+    "shop": [
+      2.4,
+      -4.15,
+      8.45,
+      0.12
+    ],
+    "wall": [
+      2.3,
+      -4.45,
+      8.75,
+      -4.15
+    ],
+    "wall_h": 2.9,
+    "wash_bay": [
+      2.6,
+      -4.1,
+      5.4
+    ],
+    "dry_bay": [
+      5.65,
+      -4.1,
+      8.35
+    ],
+    "divider": [
+      5.45,
+      5.6,
+      -4.1,
+      -1.2
+    ],
+    "pocket_car": [
+      4,
+      -1.85
+    ],
+    "pocket_facing": "sag_yukari",
+    "dry_car": [
+      7.1,
+      -1.85
+    ],
+    "dry_facing": "sol_asagi",
+    "waiting": [
+      0.4,
+      1
+    ],
+    "worker": [
+      5.3,
+      -3.95
+    ],
+    "helper": [
+      9.25,
+      -1.8
+    ],
+    "helper_loop_margin": 0.3,
+    "loop": [
+      [
+        5.15,
+        -3.9
+      ],
+      [
+        5.15,
+        0.25
+      ],
+      [
+        2.85,
+        0.25
+      ],
+      [
+        2.85,
+        -3.9
+      ]
+    ],
+    "to_car_via": [],
+    "away_via": [
+      [
+        5.3,
+        -3.95
+      ]
+    ],
+    "mouth": [
+      2.4,
+      -0.8,
+      5.6,
+      2.2
+    ],
+    "bucket": [
+      1.3,
+      -0.8
+    ],
+    "unit": [
+      1.45,
+      -4.1,
+      0.7,
+      0.6
+    ],
+    "hose_source": [
+      2.42,
+      -4.12,
+      1.15
+    ],
+    "hose_rest": [
+      [
+        2.5,
+        -3.85
+      ],
+      [
+        2.55,
+        -0.2
+      ],
+      [
+        2.9,
+        0.3
+      ]
+    ],
+    "route_in": [
+      {
+        "to": [
+          2.4,
+          1
+        ],
+        "face": "sag_asagi",
+        "speed": 4
+      },
+      {
+        "to": [
+          4,
+          -0.4
+        ],
+        "face": "sag_yukari",
+        "speed": 2.4,
+        "blend": true,
+        "event": "turn_into_wash_bay"
+      },
+      {
+        "to": [
+          4,
+          -1.85
+        ],
+        "face": "sag_yukari",
+        "speed": 2.4
+      }
+    ],
+    "to_dry": [
+      {
+        "to": [
+          4,
+          1.6
+        ],
+        "face": "sag_yukari",
+        "speed": 2.4,
+        "event": "reverse_out_of_wash_bay"
+      },
+      {
+        "to": [
+          5.6,
+          0.9
+        ],
+        "face": "sag_asagi",
+        "speed": 2.4,
+        "blend": true,
+        "event": "turn_right"
+      },
+      {
+        "to": [
+          8.8,
+          0.9
+        ],
+        "face": "sag_asagi",
+        "speed": 2.4
+      },
+      {
+        "to": [
+          7.1,
+          -0.3
+        ],
+        "face": "sol_asagi",
+        "speed": 2.4,
+        "blend": true,
+        "event": "reverse_into_dry_bay"
+      },
+      {
+        "to": [
+          7.1,
+          -1.85
+        ],
+        "face": "sol_asagi",
+        "speed": 2.4
+      }
+    ],
+    "dry_exit": [
+      {
+        "to": [
+          7.1,
+          1.5
+        ],
+        "face": "sol_asagi",
+        "speed": 2.4,
+        "event": "drive_out_of_dry_bay"
+      },
+      {
+        "to": [
+          9.2,
+          1
+        ],
+        "face": "sag_asagi",
+        "speed": 2.4,
+        "blend": true,
+        "event": "turn_in_street"
+      },
+      {
+        "to": [
+          11.5,
+          1
+        ],
+        "face": "sag_asagi",
+        "speed": 4,
+        "release": true
+      },
+      {
+        "to": [
+          16.5,
+          1
+        ],
+        "face": "sag_asagi",
+        "speed": 5,
+        "state": "leaving"
+      }
+    ]
+  },
+  "parcalar": {
+    "arka_plan.png": {
+      "konum": [
+        0,
+        0
+      ],
+      "boyut": [
+        1080,
+        1920
+      ],
+      "not": "Opak. Sokak, iki bölmeli dükkânın beton zemini, bölme çizgileri, arka duvar, tabela, hortum askısı, havlu rafı, basınç ünitesi, arkadaki evler ve öndeki ağaçlar."
+    },
+    "kova.png": {
+      "konum": [
+        317,
+        851
+      ],
+      "boyut": [
+        78,
+        83
+      ],
+      "sira_y": 917.5,
+      "zemin_noktasi": [
+        347,
+        917.5
+      ],
+      "not": "köpüklü kova"
+    },
+    "arka_plan_genis.png": {
+      "konum": [
+        -270,
+        -540
+      ],
+      "boyut": [
+        1620,
+        3000
+      ],
+      "not": "Opak, geniş arka plan: arka_plan.png ile aynı dünya, her yönde daha fazla mahalle (uzun iPhone ekranları ve sürüklenen harita için). Kamera sınırı bu dikdörtgendir."
+    }
+  }
+}

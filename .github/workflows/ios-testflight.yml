@@ -1,0 +1,474 @@
+# Köpük Mahallesi · iOS → TestFlight (yalnızca iç test)
+#
+# Windows'ta geliştirilen Godot projesini GitHub'ın macOS makinesinde Godot 4.7.2 ile Xcode projesine
+# dışa aktarır, paketi denetler, Xcode ile Release arşivi alır, .ipa üretir ve App Store Connect'e yükler.
+# Yalnızca elle çalışır: Actions › "iOS → TestFlight (Köpük Mahallesi)" › Run workflow.
+#
+# Mod seçimi:
+#   imzasiz-deneme  Apple hesabı ve secret gerekmez. Godot dışa aktarımı + paket denetimi + imzasız Xcode derlemesi.
+#                   macOS tarafının çalıştığını, hesap hazır olmadan doğrulamak için.
+#   testflight      İmzalı .ipa'yı App Store Connect'e yükler; ardından tahmini indirme boyutunu raporlar.
+#
+# Gerekli GitHub Secrets (Settings › Environments › testflight).
+#   IOS_DIST_CERT_P12_BASE64      Apple Distribution sertifikası (.p12), base64
+#   IOS_DIST_CERT_PASSWORD        .p12 parolası
+#   IOS_PROVISION_PROFILE_BASE64  com.idlearabayikama.app için App Store profili, base64
+#   APPSTORE_API_KEY_P8_BASE64    App Store Connect API anahtarı (.p8), base64
+#   APPSTORE_API_KEY_ID           API anahtarının Key ID'si
+#   APPSTORE_API_ISSUER_ID        Issuer ID (UUID)
+# İsteğe bağlı değişken (Variables): IOS_BUNDLE_ID (varsayılan com.idlearabayikama.app)
+#
+# Yalnızca public yayın deposunda (yaysen0-collab/idle-araba-yikama) çalışır; kopyalarında (fork) işler başlamaz.
+# Günlükler herkese açıktır: .ipa, derleme günlüğü ve paket listesi saklanmaz, ekip kimliği maskelenir.
+# Secret'lar "testflight" ortamında (environment) durur ve yalnızca main dalından kullanılabilir.
+#
+# Ekip kimliği ve profil adı profilin içinden okunur. Profilin, .p12'deki sertifikayla oluşturulduğu denetlenir.
+# Derleme numarası (CFBundleVersion) UTC tarih-saattir (YYYYMMDDHHMM): hangi depodan çalışırsa çalışsın hep artar.
+# Ana ekran adı (CFBundleDisplayName) display_name girdisidir (varsayılan "Idle Araba Yıkama"); Godot proje adı ve
+# kayıt klasörü değişmez. Derlenen kod, iş akışının başlatıldığı commit'tir.
+# Sürüm (CFBundleShortVersionString) export_presets.cfg'deki application/short_version'dır.
+
+name: iOS → TestFlight (Köpük Mahallesi)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "imzasiz-deneme: hesapsız doğrulama · testflight: App Store Connect'e yükle · boyut-raporu: yüklenmiş derlemenin boyutu · iap-durum: uygulama içi ürün kayıtları (yalnızca okur) · testflight-durum: derlemenin iç test durumu (yalnızca okur)"
+        type: choice
+        options: [testflight, imzasiz-deneme, boyut-raporu, iap-durum, testflight-durum]
+        default: testflight
+      build_number:
+        description: "boyut-raporu için derleme numarası (CFBundleVersion)"
+        type: string
+        default: ""
+      bundle_id:
+        description: "Bundle ID"
+        type: string
+        default: com.idlearabayikama.app
+      display_name:
+        description: "iPhone ana ekranındaki ad"
+        type: string
+        default: Idle Araba Yıkama
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  BUNDLE_ID: ${{ inputs.bundle_id || vars.IOS_BUNDLE_ID || 'com.idlearabayikama.app' }}
+  DISPLAY_NAME: ${{ inputs.display_name || 'Idle Araba Yıkama' }}
+  GAME_REF: ${{ github.sha }}
+  GODOT_VERSION: 4.7.2
+  GODOT_BASE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+  GODOT_ZIP: Godot_v4.7.2-stable_macos.universal.zip
+  GODOT_ZIP_SHA512: 38aa16e5bba2083941fc5b3e54be0089bd4cc35e32415f5b9fd9a8a6a7b9818255d44532ea8ef94b5aef56c4b407c2d634fa4f657e4ebe681ebbf59b7bac69ca
+  GODOT_TPZ: Godot_v4.7.2-stable_export_templates.tpz
+  GODOT_TPZ_SHA512: ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
+  EXPORT_DIR: build/ios
+  EXPORT_NAME: KopukMahallesi
+
+jobs:
+  ios:
+    name: Godot dışa aktarımı, Xcode arşivi, yükleme
+    if: ${{ github.repository == 'yaysen0-collab/idle-araba-yikama' && (inputs.mod != 'boyut-raporu' && inputs.mod != 'iap-durum' && inputs.mod != 'testflight-durum') }}
+    # Intel macOS: the arm64 hosted pool kept failing to hand out a machine. The Godot editor is the universal build
+    # (x86_64 + arm64); the iPhone binary is built for devices (generic/platform=iOS), i.e. arm64 only, and checked below.
+    runs-on: macos-26-intel
+    environment: testflight
+    timeout-minutes: 75
+    outputs:
+      build_number: ${{ steps.surum.outputs.build }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.GAME_REF }}
+          persist-credentials: false
+
+      - name: Alınan commit denetimi
+        run: |
+          HEAD_SHA=$(git rev-parse HEAD)
+          [ "$HEAD_SHA" = "$GAME_REF" ] || { echo "::error::Alınan commit $HEAD_SHA, beklenen $GAME_REF"; exit 1; }
+          echo "Derlenen oyun kodu: $HEAD_SHA"
+
+      - name: Derleme numarası
+        id: surum
+        run: |
+          BUILD_NO=$(date -u +%Y%m%d%H%M)
+          echo "build=$BUILD_NO" >> "$GITHUB_OUTPUT"
+          echo "BUILD_NO=$BUILD_NO" >> "$GITHUB_ENV"
+          echo "Derleme numarası: $BUILD_NO · Bundle ID: $BUNDLE_ID"
+
+      - name: Secret denetimi
+        if: ${{ inputs.mod != 'imzasiz-deneme' }}
+        env:
+          CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          PROFILE_BASE64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
+          API_KEY_P8_BASE64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+          API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+        run: |
+          missing=""
+          names="CERT_P12_BASE64 CERT_PASSWORD PROFILE_BASE64"
+          if [ "${{ inputs.mod }}" = "testflight" ]; then names="$names API_KEY_P8_BASE64 API_KEY_ID API_ISSUER_ID"; fi
+          for name in $names; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Eksik secret:$missing — 'imzasiz-deneme' moduyla hesapsız doğrulama yapılabilir."
+            exit 1
+          fi
+          echo "Secret'lar tamam."
+
+      - name: Xcode seçimi (en yeni kararlı sürüm)
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E 'Xcode_[0-9.]+\.app$' | sort -V | tail -1)
+          if [ -n "$XC" ]; then sudo xcode-select -s "$XC"; fi
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Godot ve iOS şablonu (önbellek)
+        id: godot-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/godot-dl
+          key: godot-${{ env.GODOT_VERSION }}-macos-ios-v1
+
+      - name: Godot ve iOS dışa aktarma şablonunu indir (SHA-512 doğrulamalı)
+        if: ${{ steps.godot-cache.outputs.cache-hit != 'true' }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot-dl && cd ~/godot-dl
+          curl -fsSL -o "$GODOT_ZIP" "$GODOT_BASE_URL/$GODOT_ZIP"
+          echo "$GODOT_ZIP_SHA512  $GODOT_ZIP" | shasum -a 512 -c -
+          curl -fsSL -o "$GODOT_TPZ" "$GODOT_BASE_URL/$GODOT_TPZ"
+          echo "$GODOT_TPZ_SHA512  $GODOT_TPZ" | shasum -a 512 -c -
+          unzip -q "$GODOT_ZIP"
+          # only the iOS template is needed
+          unzip -q -j "$GODOT_TPZ" "templates/ios.zip" "templates/version.txt" -d templates
+          rm -f "$GODOT_TPZ"
+
+      - name: Godot'u kur
+        run: |
+          set -euo pipefail
+          TPL="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$TPL"
+          cp ~/godot-dl/templates/ios.zip ~/godot-dl/templates/version.txt "$TPL/"
+          echo "GODOT=$HOME/godot-dl/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
+          # the Godot binary must contain this machine's CPU architecture
+          HOST=$(uname -m); GA=$(lipo -archs "$HOME/godot-dl/Godot.app/Contents/MacOS/Godot")
+          echo "Makine: $HOST · Godot mimarileri: $GA"
+          case " $GA " in *" $HOST "*) ;; *) echo "::error::Godot bu makinenin mimarisini ($HOST) içermiyor: $GA"; exit 1;; esac
+          "$HOME/godot-dl/Godot.app/Contents/MacOS/Godot" --version
+
+      # ---- signing (temporary keychain, profile read for team and name) ----
+      - name: İmzalama sertifikası, profil ve API anahtarı
+        if: ${{ inputs.mod != 'imzasiz-deneme' }}
+        env:
+          CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          PROFILE_BASE64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
+          API_KEY_P8_BASE64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+          API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+        run: |
+          set -euo pipefail
+          SECRETS_DIR="$RUNNER_TEMP/signing"
+          mkdir -p "$SECRETS_DIR"; chmod 700 "$SECRETS_DIR"
+          CERT_PATH="$SECRETS_DIR/dist.p12"
+          PROFILE_PATH="$SECRETS_DIR/profile.mobileprovision"
+          KEYCHAIN_PATH="$RUNNER_TEMP/kopuk-signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -base64 32)"
+          echo "::add-mask::$KEYCHAIN_PASSWORD"
+          echo "$CERT_P12_BASE64" | base64 --decode > "$CERT_PATH"
+          echo "$PROFILE_BASE64" | base64 --decode > "$PROFILE_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH" > "$SECRETS_DIR/identities.txt"
+          grep -q "Apple Distribution" "$SECRETS_DIR/identities.txt" \
+            || { echo "::error::Keychain'de 'Apple Distribution' kimliği yok (.p12 doğru mu?)"; exit 1; }
+
+          PROFILE_PLIST="$SECRETS_DIR/profile.plist"
+          security cms -D -i "$PROFILE_PATH" > "$PROFILE_PLIST"
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" "$PROFILE_PLIST")
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$PROFILE_PLIST")
+          TEAM_ID=$(/usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" "$PROFILE_PLIST")
+          echo "::add-mask::$TEAM_ID"
+          APP_IDENT=$(/usr/libexec/PlistBuddy -c "Print :Entitlements:application-identifier" "$PROFILE_PLIST")
+          EXPIRES=$(/usr/libexec/PlistBuddy -c "Print :ExpirationDate" "$PROFILE_PLIST")
+          # Köpük Mahallesi's own App ID, an App Store profile (no device list, no debugging)
+          [ "$APP_IDENT" = "$TEAM_ID.$BUNDLE_ID" ] || { echo "::error::Profil $APP_IDENT için; beklenen $TEAM_ID.$BUNDLE_ID (Köpük Mahallesi'nin kendi profili gerekli)"; exit 1; }
+          if /usr/libexec/PlistBuddy -c "Print :ProvisionedDevices" "$PROFILE_PLIST" >/dev/null 2>&1; then
+            echo "::error::Bu profil cihaz listeli (Development/Ad Hoc); App Store dağıtım profili gerekli"; exit 1
+          fi
+          # the profile must contain the Apple Distribution certificate that is in the .p12
+          python3 - "$PROFILE_PLIST" "$SECRETS_DIR/identities.txt" <<'PY'
+          import hashlib, plistlib, re, sys
+          prof = plistlib.load(open(sys.argv[1], 'rb'))
+          in_profile = {hashlib.sha1(c).hexdigest().upper() for c in prof.get('DeveloperCertificates', [])}
+          in_keychain = set(re.findall(r'\b([0-9A-F]{40})\b', open(sys.argv[2]).read()))
+          if not in_profile & in_keychain:
+              print("::error::Profil, .p12'deki Apple Distribution sertifikasıyla oluşturulmamış. Profili düzenleyip bu sertifikayı seç ve yeniden indir.")
+              sys.exit(1)
+          print("Profil ile .p12 sertifikası eşleşiyor.")
+          PY
+          for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$dir"; cp "$PROFILE_PATH" "$dir/$PROFILE_UUID.mobileprovision"
+          done
+
+          if [ -n "${API_KEY_P8_BASE64:-}" ] && [ -n "${API_KEY_ID:-}" ]; then
+            mkdir -p "$HOME/private_keys"
+            echo "$API_KEY_P8_BASE64" | base64 --decode > "$HOME/private_keys/AuthKey_${API_KEY_ID}.p8"
+            chmod 600 "$HOME/private_keys/AuthKey_${API_KEY_ID}.p8"
+          fi
+          {
+            echo "KEYCHAIN_PATH=$KEYCHAIN_PATH"
+            echo "SECRETS_DIR=$SECRETS_DIR"
+            echo "PROFILE_UUID=$PROFILE_UUID"
+            echo "PROFILE_NAME=$PROFILE_NAME"
+            echo "TEAM_ID=$TEAM_ID"
+          } >> "$GITHUB_ENV"
+          echo "Profil: $PROFILE_NAME · Ekip: $TEAM_ID · Uygulama: $APP_IDENT · Bitiş: $EXPIRES"
+
+      - name: Dışa aktarma ayarlarını bu derlemeye göre doldur
+        run: |
+          set -euo pipefail
+          TEAM="${TEAM_ID:-AAAAAAAAAA}"   # unsigned trial: placeholder, the Xcode build does not sign
+          node - "$TEAM" "${PROFILE_UUID:-}" "${PROFILE_NAME:-}" "$BUNDLE_ID" "$BUILD_NO" <<'JS'
+          const fs = require('fs');
+          const [team, uuid, name, bundle, build] = process.argv.slice(2);
+          let s = fs.readFileSync('export_presets.cfg', 'utf8');
+          const set = (k, v) => {
+            const re = new RegExp('^' + k.replace(/[/]/g, '\\/') + '=.*$', 'm');
+            if (!re.test(s)) throw new Error('export_presets.cfg içinde yok: ' + k);
+            s = s.replace(re, `${k}=${JSON.stringify(v)}`);
+          };
+          set('application/app_store_team_id', team);
+          set('application/bundle_identifier', bundle);
+          set('application/version', build);
+          set('application/provisioning_profile_uuid_release', uuid);
+          set('application/provisioning_profile_specifier_release', name);
+          fs.writeFileSync('export_presets.cfg', s);
+          console.log(`ayarlar: paket ${bundle}, derleme ${build}, ekip ${team}`);
+          JS
+
+      - name: Godot içe aktarma ve iOS dışa aktarımı (Xcode projesi)
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path . --import
+          mkdir -p "$EXPORT_DIR"
+          "$GODOT" --headless --path . --export-release "iOS" "$EXPORT_DIR/$EXPORT_NAME.ipa" 2>&1 | tee "$RUNNER_TEMP/godot-export.log" | grep -vE "savepack|Storing File|Dosya Depolan" || true
+          test -d "$EXPORT_DIR/$EXPORT_NAME.xcodeproj" || { echo "::error::Godot Xcode projesi üretmedi (godot-export.log)"; exit 1; }
+          # iPhone home-screen name: only CFBundleDisplayName changes (Godot's project name and save folder stay)
+          INFO=$(find "$EXPORT_DIR" -maxdepth 2 -name "*-Info.plist" -print -quit)
+          test -n "$INFO" || { echo "::error::Info.plist bulunamadı"; exit 1; }
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName '$DISPLAY_NAME'" "$INFO" 2>/dev/null \
+            || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string '$DISPLAY_NAME'" "$INFO"
+          echo "Ana ekran adı: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$INFO") ($INFO)"
+          ls -la "$EXPORT_DIR"
+
+      - name: Paket denetimi (JSON, Market ikonları, İlk Dükkân; eski prototipler dışarıda)
+        run: |
+          set -euo pipefail
+          PCK=$(find "$EXPORT_DIR" -maxdepth 2 -name "*.pck" -print -quit)
+          test -n "$PCK" || { echo "::error::.pck bulunamadı"; exit 1; }
+          if ! node tools/pck_kontrol.js "$PCK" --liste > "$RUNNER_TEMP/paket-listesi.txt"; then
+            tail -40 "$RUNNER_TEMP/paket-listesi.txt"
+            echo "::error::Paket denetimi başarısız"; exit 1
+          fi
+          sed -n '1,5p' "$RUNNER_TEMP/paket-listesi.txt"
+          tail -1 "$RUNNER_TEMP/paket-listesi.txt"
+          echo "PCK_PATH=$PCK" >> "$GITHUB_ENV"
+
+      - name: Xcode arşivi (Release)
+        run: |
+          set -euo pipefail
+          PROJ="$EXPORT_DIR/$EXPORT_NAME.xcodeproj"
+          SCHEME=$(xcodebuild -list -json -project "$PROJ" | node -e 'const j=JSON.parse(require("fs").readFileSync(0,"utf8"));console.log(j.project.schemes[0])')
+          echo "Şema: $SCHEME"
+          if [ "${{ inputs.mod }}" = "imzasiz-deneme" ]; then
+            SIGN=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="")
+          else
+            SIGN=(CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_IDENTITY="Apple Distribution"
+                  PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN_PATH")
+          fi
+          xcodebuild -project "$PROJ" -scheme "$SCHEME" -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/build/$EXPORT_NAME.xcarchive" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NO" \
+            "${SIGN[@]}" \
+            archive | tee "$RUNNER_TEMP/xcodebuild-archive.log" | grep -E "^(\*\*|error|warning: .*sign)" || true
+          APP=$(find "$RUNNER_TEMP/build/$EXPORT_NAME.xcarchive/Products/Applications" -maxdepth 1 -name "*.app" -print -quit 2>/dev/null || true)
+          test -n "$APP" || { echo "::error::Arşiv oluşmadı"; exit 1; }
+          PLIST="$APP/Info.plist"
+          # the iPhone binary: arm64 only, whatever the build machine is
+          EXE="$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$PLIST")"
+          IA=$(lipo -archs "$EXE"); echo "iPhone ikili dosyası mimarisi: $IA"
+          [ "$IA" = "arm64" ] || { echo "::error::iPhone ikili dosyası yalnızca arm64 olmalı: $IA"; exit 1; }
+          echo "Uygulama: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PLIST") $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST") ($(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST"))"
+          SHOWN=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$PLIST")
+          [ "$SHOWN" = "$DISPLAY_NAME" ] || { echo "::error::Ana ekran adı '$SHOWN', beklenen '$DISPLAY_NAME'"; exit 1; }
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PLIST")" = "$BUNDLE_ID" ] || { echo "::error::Bundle ID uyuşmuyor"; exit 1; }
+          echo "Ana ekran adı doğru: $SHOWN"
+          if [ "${{ inputs.mod }}" != "imzasiz-deneme" ]; then
+            codesign --verify --strict --verbose=2 "$APP" 2>&1 | tail -2
+            codesign -dv "$APP" 2>&1 | grep -E "^(Authority=Apple Distribution|TeamIdentifier|Identifier)=" || true
+          fi
+          {
+            echo "### ${BUNDLE_ID} · iOS derlemesi ${BUILD_NO} (${{ inputs.mod }})"
+            echo "- Ana ekran adı: $SHOWN · oyun kodu: $GAME_REF"
+            echo "- Paket: $(du -h "$PCK_PATH" | cut -f1) · .app (sıkıştırmasız): $(du -sh "$APP" | cut -f1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: .ipa dışa aktar
+        if: ${{ inputs.mod != 'imzasiz-deneme' }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>${BUNDLE_ID}</key><string>${PROFILE_NAME}</string>
+            </dict>
+            <key>testFlightInternalTestingOnly</key><true/>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/build/$EXPORT_NAME.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" | tee "$RUNNER_TEMP/xcodebuild-export.log" | grep -E "^(\*\*|error)" || true
+          IPA=$(find "$RUNNER_TEMP/export" -name "*.ipa" -print -quit)
+          test -n "$IPA" || { echo "::error::.ipa oluşmadı"; exit 1; }
+          echo "IPA_PATH=$IPA" >> "$GITHUB_ENV"
+          echo "- .ipa: $(du -h "$IPA" | cut -f1) (iç test için; App Store'un cihaza göre tahmini indirme boyutu ayrı işte raporlanır)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: TestFlight'a yükle
+        if: ${{ inputs.mod == 'testflight' }}
+        env:
+          API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          xcrun altool --upload-app --type ios \
+            --file "$IPA_PATH" \
+            --apiKey "$API_KEY_ID" \
+            --apiIssuer "$API_ISSUER_ID" \
+            --output-format normal
+          echo "- Yüklendi. İşleme genelde 5–30 dk sürer; sonra TestFlight › İç Test'te görünür." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Anahtar zinciri, sertifika, profil ve API anahtarını temizle
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_PATH:-}" ] && [ -f "$KEYCHAIN_PATH" ]; then security delete-keychain "$KEYCHAIN_PATH" || true; fi
+          if [ -n "${SECRETS_DIR:-}" ] && [ -d "$SECRETS_DIR" ]; then
+            find "$SECRETS_DIR" -type f -exec rm -P {} + 2>/dev/null || true
+            rm -rf "$SECRETS_DIR"
+          fi
+          if [ -n "${PROFILE_UUID:-}" ]; then
+            rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision" \
+                  "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+          fi
+          if [ -d "$HOME/private_keys" ]; then
+            find "$HOME/private_keys" -type f -exec rm -P {} + 2>/dev/null || true
+            rm -rf "$HOME/private_keys"
+          fi
+          rm -f "$RUNNER_TEMP/ExportOptions.plist"
+          echo "Geçici imzalama dosyaları silindi."
+
+  # Runs on Linux (cheaper than macOS minutes) while App Store Connect processes the build.
+  boyut:
+    name: App Store Connect tahmini indirme boyutu
+    needs: ios
+    # after an upload, or on its own for a build that is already in App Store Connect (no rebuild, no upload)
+    if: ${{ github.repository == 'yaysen0-collab/idle-araba-yikama' && (!cancelled() && ((inputs.mod == 'testflight' && needs.ios.result == 'success') || (inputs.mod == 'boyut-raporu' && inputs.build_number != ''))) }}
+    runs-on: ubuntu-latest
+    environment: testflight
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.GAME_REF }}
+          persist-credentials: false
+      - name: İşlenmeyi bekle ve boyutları raporla
+        env:
+          ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          P8_B64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+          BUILD_NUMBER: ${{ inputs.build_number || needs.ios.outputs.build_number }}
+          BEKLEME_DK: "40"
+        run: |
+          set -euo pipefail
+          export ASC_KEY_P8="$(echo "$P8_B64" | base64 --decode)"
+          node tools/asc_boyut.js
+
+  # Read-only: which in-app products App Store Connect has for this app, and whether the gem pack is there.
+  iap:
+    name: Uygulama içi ürün kayıtları (yalnızca okur)
+    if: ${{ github.repository == 'yaysen0-collab/idle-araba-yikama' && (inputs.mod == 'iap-durum') }}
+    runs-on: ubuntu-latest
+    environment: testflight
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.GAME_REF }}
+          persist-credentials: false
+      - name: App Store Connect kayıtlarını oku
+        env:
+          ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          P8_B64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+          URUN_KIMLIGI: com.idlearabayikama.app.elmas_paketi_1
+        run: |
+          set -euo pipefail
+          export ASC_KEY_P8="$(echo "$P8_B64" | base64 --decode)"
+          node tools/asc_iap_durum.js
+
+  # Read-only: version, processing and internal-testing state of one build, and the internal groups that can install it.
+  testflight-durum:
+    name: TestFlight iç test durumu (yalnızca okur)
+    if: ${{ github.repository == 'yaysen0-collab/idle-araba-yikama' && (inputs.mod == 'testflight-durum' && inputs.build_number != '') }}
+    runs-on: ubuntu-latest
+    environment: testflight
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.GAME_REF }}
+          persist-credentials: false
+      - name: App Store Connect durumunu oku
+        env:
+          ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          P8_B64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          BEKLEME_DK: "30"
+        run: |
+          set -euo pipefail
+          export ASC_KEY_P8="$(echo "$P8_B64" | base64 --decode)"
+          node tools/asc_testflight_durum.js

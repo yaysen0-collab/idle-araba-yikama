@@ -1,0 +1,197 @@
+{
+  "not": "Aşama 2 · Mahalle Noktası: Kaldırım sokağına eklenen kurulama köşesi, havlu askısı ve ikinci çalışan (kurulama yardımcısı). asama2_cizim.js üretti; kamera asama1.json ile aynı.",
+  "kamera": {
+    "K": 70,
+    "KZ": 82.6,
+    "orijin": [
+      352,
+      980
+    ]
+  },
+  "yerlesim": {
+    "bay": [
+      5.9,
+      3.5,
+      10.7,
+      5.7
+    ],
+    "corner_car": [
+      8.3,
+      4.5
+    ],
+    "corner_in": [
+      [
+        5.4,
+        2.55
+      ]
+    ],
+    "corner_out": [
+      [
+        11.8,
+        3
+      ]
+    ],
+    "corner_exit_x": 17.5,
+    "corner_lane_y": 3,
+    "helper": [
+      5.6,
+      6.2
+    ],
+    "rack": [
+      6.6,
+      6.5
+    ],
+    "loop_margin": 0.45,
+    "hide": [
+      "agac_on_2.png"
+    ]
+  },
+  "zemin": [
+    "kurulama_kosesi_zemin.png"
+  ],
+  "parcalar": {
+    "kurulama_kosesi_zemin.png": {
+      "konum": [
+        358,
+        1304
+      ],
+      "boyut": [
+        506,
+        255
+      ],
+      "not": "kurulama köşesi: kaldırıma açılmış beton zemin, turkuaz park köşeleri, ızgara (zemin katmanı, araçların altında)"
+    },
+    "kurulama_askisi.png": {
+      "konum": [
+        333,
+        1336
+      ],
+      "boyut": [
+        129,
+        149
+      ],
+      "sira_y": 1457.8,
+      "zemin_noktasi": [
+        397.5,
+        1457.8
+      ],
+      "ayak_sprite": [
+        64.5,
+        121.8
+      ],
+      "not": "havlu askısı (derinlik sıralı)"
+    },
+    "calisan2_bez.png": {
+      "konum": [
+        819,
+        1005
+      ],
+      "boyut": [
+        121,
+        168
+      ],
+      "sira_y": 1158.5,
+      "zemin_noktasi": [
+        891,
+        1158.5
+      ],
+      "ayak_sprite": [
+        72,
+        153.5
+      ],
+      "uc_sprite": [
+        26,
+        86.6
+      ],
+      "el_sprite": [
+        42,
+        72.6
+      ],
+      "not": "yardımcı · kurulama: bez"
+    },
+    "calisan2_bez_mikro.png": {
+      "konum": [
+        819,
+        1005
+      ],
+      "boyut": [
+        121,
+        168
+      ],
+      "sira_y": 1158.5,
+      "zemin_noktasi": [
+        891,
+        1158.5
+      ],
+      "ayak_sprite": [
+        72,
+        153.5
+      ],
+      "uc_sprite": [
+        26,
+        86.6
+      ],
+      "el_sprite": [
+        42,
+        72.6
+      ],
+      "not": "yardımcı · kurulama: Mikrofiber Bez (Market)"
+    },
+    "calisan2_bos.png": {
+      "konum": [
+        829,
+        1005
+      ],
+      "boyut": [
+        111,
+        168
+      ],
+      "sira_y": 1158.5,
+      "zemin_noktasi": [
+        891,
+        1158.5
+      ],
+      "ayak_sprite": [
+        62,
+        153.5
+      ],
+      "uc_sprite": [
+        42,
+        94
+      ],
+      "el_sprite": [
+        42,
+        94
+      ],
+      "not": "yardımcı · bekleme"
+    },
+    "calisan2_bos_mikro.png": {
+      "konum": [
+        829,
+        1005
+      ],
+      "boyut": [
+        111,
+        168
+      ],
+      "sira_y": 1158.5,
+      "zemin_noktasi": [
+        891,
+        1158.5
+      ],
+      "ayak_sprite": [
+        62,
+        153.5
+      ],
+      "uc_sprite": [
+        42,
+        94
+      ],
+      "el_sprite": [
+        42,
+        94
+      ],
+      "not": "yardımcı · bekleme: mikrofiber bezle"
+    }
+  }
+}

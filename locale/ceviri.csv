@@ -1,0 +1,173 @@
+keys,tr
+HUD_BAKIYE_ERISIM,Bakiye: %s
+HUD_GELIR,%s/dk
+HUD_GELIR_ERISIM,Dakikalık gelir: %s
+HUD_ELMAS_ERISIM,Elmas: %s
+BTN_MARKET,Market
+BTN_EKIPMAN,Ekipman
+BTN_AYARLAR,Ayarlar
+BTN_YARDIMCI,Yardımcı
+BTN_ITIBAR,İtibar ve son siparişler
+BTN_HARITA,Harita (yakında)
+BTN_AL,Al
+BTN_AC,Aç
+DURUM_ALINDI,Alındı
+DURUM_KILITLI,Kilitli
+DURUM_YETMIYOR,Yetmiyor
+SEKME_EKIPMAN,Ekipman
+SEKME_MARKET,Market
+EKIPMAN_HORTUM_AD,Basınçlı hortum
+EKIPMAN_HORTUM_ETKI,Daha hızlı durulama
+EKIPMAN_KURUTMA_AD,Hızlı kurutma
+EKIPMAN_KURUTMA_ETKI,Kurutma sırası kısalır
+EKIPMAN_YARDIMCI_AD,Kurulama yardımcısı
+EKIPMAN_YARDIMCI_ETKI,İkinci çalışan araçları kurulama köşesinde kurular
+EKIPMAN_DUKKAN_AD,İlk dükkânı aç
+EKIPMAN_DUKKAN_ETKI,"İki bölmeli dükkân: solda yıkama, sağda kurulama"
+EKIPMAN_YARDIMCI_KILIT,Basınçlı hortum ve en az bir kez %d itibar gerekir
+ALAN2_AD,2. yıkama alanı
+HIZMET_DIS_DETAY,Dış detay
+HIZMET_CAM,Cam bakımı
+HIZMET_IC,İç temizlik
+HIZMET_CILA,Cila
+MARKET_KILIT_ROZET,%s hizmetiyle açılır
+MARKET_KILIT_ACIKLAMA,%s hizmeti açılınca satın alınabilir.
+URUN_CILALI_SAMPUAN_AD,Cilalı Oto Şampuanı
+URUN_CILALI_SAMPUAN_BOYUT,410 ml
+URUN_CILALI_SAMPUAN_ETKI,"Çalışan köpürtürken kendiliğinden kullanır. Durulamadan sonra gövde daha parlak olur, sipariş memnuniyeti artar."
+URUN_JANT_TEMIZLEYICI_AD,Jant Temizleyici
+URUN_JANT_TEMIZLEYICI_BOYUT,410 ml
+URUN_JANT_TEMIZLEYICI_ETKI,"Çalışan çamurlu jantlara kendiliğinden uygular. Memnuniyet artışı, ürünü gerçekten kullandığı siparişte gelir."
+URUN_UYGULAMA_SUNGERI_AD,Uygulama Süngeri
+URUN_UYGULAMA_SUNGERI_BOYUT,1 adet
+URUN_UYGULAMA_SUNGERI_ETKI,"Çalışanın elindeki sünger değişir, köpürtme biraz hızlanır."
+URUN_MIKROFIBER_BEZ_AD,Mikrofiber Bez
+URUN_MIKROFIBER_BEZ_BOYUT,30 × 30 cm · 1 adet
+URUN_MIKROFIBER_BEZ_ETKI,"Çalışanın elindeki bez değişir, kurulama biraz hızlanır."
+URUN_LASTIK_TAMPON_AD,Lastik ve Tampon Parlatıcı
+URUN_LASTIK_TAMPON_BOYUT,410 ml
+URUN_LASTIK_TAMPON_ETKI,Lastiklere ve tamponlara yeni gibi koyu bir parlaklık verir.
+URUN_CAM_SUYU_AD,Konsantre Oto Cam Suyu
+URUN_CAM_SUYU_BOYUT,410 ml
+URUN_CAM_SUYU_ETKI,Camlarda iz bırakmadan temiz görüş sağlar.
+URUN_TORPIDO_AD,Torpido ve Göğüslük Parlatıcı Koruyucu
+URUN_TORPIDO_BOYUT,410 ml
+URUN_TORPIDO_ETKI,"Torpidoyu tozdan korur, mat bir parlaklık verir."
+URUN_IC_TEMIZLEYICI_AD,Detaylı İç Temizleyici
+URUN_IC_TEMIZLEYICI_BOYUT,410 ml
+URUN_IC_TEMIZLEYICI_ETKI,Koltuk ve kapı döşemelerindeki lekeleri çıkarır.
+URUN_HIZLI_WAX_AD,Hızlı Cila Koruyucu Wax
+URUN_HIZLI_WAX_BOYUT,410 ml
+URUN_HIZLI_WAX_ETKI,Boyaya hızlı bir cila katmanı ve su itici koruma ekler.
+URUN_KAVUN_KOKU_AD,Kavun Oto Kokusu
+URUN_KAVUN_KOKU_BOYUT,410 ml
+URUN_KAVUN_KOKU_ETKI,Araç içine taze bir kavun kokusu bırakır.
+ITIBAR_BASLIK,İtibar
+ITIBAR_YOK,İtibar: Henüz değerlendirme yok
+ITIBAR_SATIR,İtibar %s · son %d sipariş
+ITIBAR_NOT,"Yüksek itibar, sıradaki müşterinin daha çabuk gelmesini sağlar."
+ITIBAR_SON,Son siparişler
+ITIBAR_HIC,Henüz tamamlanan sipariş yok
+ITIBAR_BANT_YUKSEK,Yüksek
+ITIBAR_BANT_ORTA,Orta
+ITIBAR_BANT_DUSUK,Düşük
+SONUC_SIPARIS,Sipariş tamam
+SONUC_MEMNUNIYET,Memnuniyet %d
+SEBEP_SAMPUAN,Cilalı şampuan +%d
+SEBEP_JANT,Jant temizliği +%d
+ASAMA2_BASLIK,Aşama 2 · Mahalle Noktası
+ASAMA2_ALT,Kurulama köşesi açıldı
+ASAMA2_SEBEP,İkinci çalışan araçları köşede kurular
+ASAMA3_BASLIK,Aşama 3 · İlk Dükkân
+ASAMA3_ACILIYOR,Dükkân açılıyor
+ASAMA3_SOKAK,Sokaktaki siparişler bitince dükkâna geçilir
+GOREV_ILK_YIKAMA,İlk arabayı yıka
+GOREV_HORTUM,Basınçlı hortumu al
+GOREV_BES_SIPARIS,5 siparişi tamamla
+GOREV_ODUL_ERISIM,"Görev ödülü: %s para, %s elmas"
+GOREV_ODUL_AL_ERISIM,"Ödülü al: %s para, %s elmas"
+GOREV_ODUL_ALINDI,Görev ödülü alındı
+YARDIMCI_BASLIK,Kurulama yardımcısı
+YARDIMCI_CALISIYOR,Kurulama köşesinde çalışıyor.
+YARDIMCI_ACIK,Açıldı. Ekipman'dan alabilirsin.
+YARDIMCI_KILITLI,Açılması için:
+YARDIMCI_KOSUL_HORTUM,Basınçlı hortum
+YARDIMCI_KOSUL_ITIBAR,En az bir kez %d itibar
+YARDIMCI_EKIPMANA,Ekipman'da gör
+AYAR_BASLIK,Ayarlar
+AYAR_SES,Ses
+AYAR_ACIK,Açık
+AYAR_KAPALI,Kapalı
+AYAR_DIL,Dil
+AYAR_YAKINDA,yakında
+DIL_TR,Türkçe
+DIL_EN,English
+BTN_ELMAS_PAKETI,Elmas paketi
+MAGAZA_BASLIK,Elmas paketi
+MAGAZA_ICERIK,%d elmas
+MAGAZA_YUKLENIYOR,Fiyat yükleniyor…
+MAGAZA_TAMAM,Elmaslar eklendi.
+MAGAZA_ZATEN,Bu satın alma zaten eklenmişti.
+MAGAZA_IPTAL,Satın alma iptal edildi. Elmas eklenmedi.
+MAGAZA_BEKLIYOR,Ödeme onay bekliyor. Onaylanınca elmaslar eklenecek.
+MAGAZA_HATA,Satın alma tamamlanamadı. Elmas eklenmedi.
+MAGAZA_TEST,Test ortamı: gerçek ödeme alınmaz.
+EKIPMAN_HORTUM_KISA,Hortum
+EKIPMAN_KURUTMA_KISA,Kurutucu
+EKIPMAN_YARDIMCI_KISA,Yardımcı
+EKIPMAN_DUKKAN_KISA,Dükkân
+ETKI_SANIYE,−%s sn
+ETKI_CALISAN,+1
+ETKI_BOLME,×2
+BTN_HARITA_DON,Harita: işletmeye dön
+HARITA_SEHIR,Sakarya
+HARITA_DUKKAN,Dükkân %d/%d
+HARITA_TAMAM,Sakarya tamamlandı!
+HARITA_ERISIM,"%s: %d / %d dükkân açık"
+HARITA_EV,Ev
+BTN_DUKKAN_AC,Dükkânı Aç
+BTN_DUKKANA_GIT,Dükkâna Git
+HARITA_BURADASIN,Buradasın
+SOZLESME_BASLIK,Kira sözleşmesi
+SOZLESME_ACILIS,Açılış sözleşmesi
+SOZLESME_KIRA,Aylık kira
+SOZLESME_DEPOZITO,Depozito
+SOZLESME_ACILIS_BEDELI,Açılış bedeli
+SOZLESME_BUGUN,Bugün ödenecek
+SOZLESME_EKSIK,Eksik
+SOZLESME_IMZA,İmza
+BTN_IMZALA,İmzala
+SOZLESME_IMZALANDI,İmzalandı
+SOZLESME_AY,/ay
+KIRA_ODENDI,Kira ödendi
+KIRA_ODENEMEDI,Kira ödenemedi
+KIRA_DEVAM,Dükkân çalışmaya devam ediyor
+BTN_HARITA_AC,Sakarya haritası
+ITIBAR_ERISIM,"İtibar %s. Son siparişler: %s"
+SIPARIS_ERISIM,"Sipariş tamam. Memnuniyet yüzde %d, %s. Kazanç %s"
+YUZ_MUTLU,memnun
+YUZ_ORTA,idare eder
+YUZ_UZGUN,memnun değil
+ROZET_ERISIM,İtibar %s
+GIDER_EKSIK,Eksik %s
+GIDER_ERISIM,"Gider: maaş %s, kira %s, eksik %s"
+EKIPMAN_YARDIMCI_KILIT_SIPARIS,Basınçlı hortum ve en az bir kez %d itibar ya da %d sipariş gerekir
+YARDIMCI_KOSUL_SIPARIS,ya da %d sipariş (%d/%d)
+URUN_CILALI_SAMPUAN_KISA,Şampuan
+URUN_JANT_TEMIZLEYICI_KISA,Jant Spreyi
+URUN_UYGULAMA_SUNGERI_KISA,Sünger
+URUN_MIKROFIBER_BEZ_KISA,Bez
+URUN_LASTIK_TAMPON_KISA,Lastik Cilası
+URUN_CAM_SUYU_KISA,Cam Suyu
+URUN_TORPIDO_KISA,Torpido Cilası
+URUN_IC_TEMIZLEYICI_KISA,İç Temizlik
+URUN_HIZLI_WAX_KISA,Hızlı Wax
+URUN_KAVUN_KOKU_KISA,Kavun Kokusu
+BTN_KAPAT,Kapat
+EKIPMAN_MAKINE_AD,Oto Yıkama Makinesi
+EKIPMAN_MAKINE_ETKI,"Aracı köpürtür ve durular, ardından yardımcı kurular"
+EKIPMAN_MAKINE_KISA,Makine
+HAVA_YAGMUR,Hava: yağmurlu
+SEBEP_CAMUR,Çamur temizlendi +%d
+BTN_BASLA,Başla
+BTN_DEVAM,Devam Et
